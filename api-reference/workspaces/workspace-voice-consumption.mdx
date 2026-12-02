@@ -1,0 +1,118 @@
+---
+title: Workspace Voice Consumption
+openapi: "api-reference/openapi.json GET /workspace-voice-consumption/{workspaceId}"
+---
+
+Get the total voice cost of one workspace over a date range. The figure is the
+sum of the actual cost of every voice agent call in the workspace for the range,
+returned in credits.
+
+Use [List Workspaces](/api-reference/workspaces/workspace-list) to find the
+`workspaceId` to pass.
+
+## API Endpoint
+
+**GET** `/api/v1/global/workspace-voice-consumption/{workspaceId}`
+
+**Base URL:** `https://www.tryunleashx.com`
+
+**Authentication:** Required (Token header: `token` or `api_access_token`)
+
+## Path Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `workspaceId` | integer | Yes | Workspace to report on. Must belong to the API token's company |
+
+## Query Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `startDate` | string | Yes | First day of the range, `YYYY-MM-DD`. Counted from `00:00:00` |
+| `endDate` | string | Yes | Last day of the range, `YYYY-MM-DD`. Inclusive, counted up to `23:59:59` |
+
+`endDate` must be on or after `startDate`, and no more than 31 days after it.
+
+## Success Response
+
+**Status Code:** `200 OK`
+
+```json
+{
+  "error": false,
+  "code": 200,
+  "message": "",
+  "timestamp": 1769243432947,
+  "data": {
+    "workspaceId": "363",
+    "startDate": "2026-11-01",
+    "endDate": "2026-11-30",
+    "totalCost": 1284.5,
+    "unit": "credits"
+  }
+}
+```
+
+## Response Fields
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `workspaceId` | string | The workspace id from the request path |
+| `startDate` | string | Start of the range, as sent |
+| `endDate` | string | End of the range, as sent |
+| `totalCost` | number | Total voice cost for the range, in credits. `0` when the workspace had no voice calls |
+| `unit` | string | Always `credits` |
+
+## What Is Counted
+
+- Only calls made by **voice agents** (agent type 3) in the workspace.
+- The cost is the final charged cost of each call, converted to credits in your
+  company's base currency. Each call is rounded up to a whole credit before it is
+  added, the same way the consumption tables in the app work.
+- Calls are matched on the time the call started, inside the date range.
+
+## Access Control
+
+The workspace must belong to the company of the API token. A token for one
+company can never read the consumption of another company's workspace, and an
+unknown or foreign `workspaceId` returns the same "not found" error.
+
+## Errors
+
+| Status | Message | Cause |
+|--------|---------|-------|
+| `422` | `Invalid date format, expected YYYY-MM-DD` | `startDate` or `endDate` is not a real date in `YYYY-MM-DD` format |
+| `422` | `endDate must be on or after startDate` | The range runs backwards |
+| `422` | `Date range cannot be more than 31 days` | `endDate` is more than 31 days after `startDate` |
+| `422` | `Workspace {workspaceId} not found` | The workspace does not exist in the token's company |
+| `422` | A required-field message | `startDate` or `endDate` is missing |
+
+## Example cURL
+
+### Voice cost for November 2026
+
+```bash
+curl -X GET "https://www.tryunleashx.com/api/v1/global/workspace-voice-consumption/363?startDate=2026-11-01&endDate=2026-11-30" \
+  -H "token: <api_key>"
+```
+
+### A single day
+
+```bash
+curl -X GET "https://www.tryunleashx.com/api/v1/global/workspace-voice-consumption/363?startDate=2026-11-15&endDate=2026-11-15" \
+  -H "token: <api_key>"
+```
+
+## Notes
+
+- Use several requests to cover a longer period, for example one per month.
+- The result covers voice agent calls only. Chatbot, video and other agent usage
+  is not included.
+- The same data is available inside the app at
+  `/api/transactions/workspace-voice-consumption/{workspaceId}` for signed-in
+  users, who must also be an active member of the workspace.
+
+## Related Operations
+
+- [List Workspaces](/api-reference/workspaces/workspace-list) — find the `workspaceId`
+- [Campaign Consumption](/api-reference/campaigns/campaign-consumption) — consumption of a single campaign

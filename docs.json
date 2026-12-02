@@ -42,7 +42,8 @@
                 "group": "Workspaces",
                 "pages": [
                   "api-reference/workspaces/workspace-list",
-                  "api-reference/workspaces/create-workspace"
+                  "api-reference/workspaces/create-workspace",
+                  "api-reference/workspaces/workspace-voice-consumption"
                 ]
               }
             ]
