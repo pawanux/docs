@@ -1,0 +1,37 @@
+---
+title: "December 2026"
+description: "Release 2026.12.1"
+hideFooterPagination: true
+---
+
+<Update label="December 4, 2026" description="Release 2026.12.1" tags={["Chatbots", "Platform", "Billing", "Voice AI"]} rss={{ title: "Human handoff for chatbots, AI-suggested replies, API key controls, scheduled reports" }}>
+
+## Human handoff for chatbots
+
+Chatbots can now hand a conversation to your team. Describe **When to escalate** in the chatbot's configuration, and when a conversation meets that rule the bot passes it to the chat inbox in **Chatbots**. Someone on your team joins, replies to the customer directly, and hands the chat back to the bot when they're done. If nobody joins within 5 minutes, the customer is told the team will follow up, so no conversation is left waiting. Escalated chats are badged in the inbox and can be exported. Escalation events can also be sent to your webhook. Team members without permission to handle escalations see them read-only.
+
+## Quick replies and AI-suggested replies
+
+Agents in the chat inbox can now answer faster. Save up to 10 quick replies on a chatbot's **Configuration** step and insert them with a click. Or let the AI draft a reply from the conversation so far, then edit it before sending.
+
+## API key permissions, IP allow-lists, and rotation
+
+API keys in **Settings → API keys** now have finer access controls. Give each key only the permissions it needs, limit it to a specific workspace, and restrict it to up to 100 allowed IP addresses. Keys can expire after up to two years. You can rotate a key at any time: the old key stops working immediately and a new one is issued, so a leaked key can be replaced without deleting and rebuilding your integrations.
+
+## Scheduled email reports from Leasha
+
+Ask Leasha for a report, such as *"AI insights and a data summary"* or *"Billing and campaign summary for last month"*, and have it emailed to you on a schedule. Attach the underlying data, send yourself a test before the schedule starts, and edit or remove the schedule at any time. Leasha also has a new guided wizard that walks you through requests like creating an agent, asking only the questions it needs.
+
+## Consumption overview
+
+The consumption page has a new **Overview** tab showing your available balance and average daily spend, with a summary of usage across voice agents, chatbots, and click-to-call for any date range.
+
+### Calls
+
+**IVR call status**: Calls that ended at an IVR now get their own **IVR** status in call logs, filters, and dashboards, so you can tell them apart from calls a person answered.
+
+### Conversations
+
+**Tool authentication details**: Each tool call in a conversation now shows which connected account's credentials were used, so you can check that actions ran under the right account.
+
+</Update>
