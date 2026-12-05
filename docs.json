@@ -212,7 +212,20 @@
         "tab": "Chatbots",
         "groups": [
           {
-            "group": "Chatbots",
+            "group": "Guide",
+            "pages": [
+              "chatbots/overview",
+              "chatbots/how-it-works",
+              "chatbots/setup",
+              "chatbots/configuration",
+              "chatbots/conversations",
+              "chatbots/dashboards",
+              "chatbots/security",
+              "chatbots/faqs"
+            ]
+          },
+          {
+            "group": "API",
             "pages": [
               "api-reference/chatbots"
             ]
