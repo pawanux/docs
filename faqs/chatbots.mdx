@@ -1,0 +1,502 @@
+---
+title: "Chatbots"
+description: "A complete guide to building, configuring, and operating AI chatbots on UnleashX."
+---
+
+Build AI chatbots that run customer conversations on your website and messaging channels, capture customer details into your Audience, and bring in your team whenever a customer needs a person.
+
+## 1. Introduction
+
+### 1.1 What is an UnleashX chatbot?
+
+An UnleashX chatbot is an AI agent that holds text conversations (and, optionally, voice conversations) with your customers on your website, WhatsApp, Messenger, Instagram, and Slack. Each chatbot is built for one business process, such as booking appointments, qualifying leads, answering support questions, or collecting payments.
+
+Chatbots don't work alone. When a customer asks for a person, the AI gets stuck, or the customer is frustrated, the conversation is handed to your team with the full transcript and an AI summary. Every customer the chatbot speaks to is saved to a shared Audience (section 5.4), so Voice AI, campaigns, and automations can all use the same record.
+
+<Note>
+  **Key idea:** the AI handles the volume, and your team handles the moments that need judgement. Every conversation is measured, rated, and recorded in one place, whoever handles it.
+</Note>
+
+### 1.2 Who is it for?
+
+| Team | What chatbots do for them |
+|---|---|
+| **Sales** | Qualify inbound leads and book meetings while interest is high. |
+| **Customer support** | Resolve routine requests and FAQs, and escalate the rest with context. |
+| **Collections** | Send payment reminders, share payment links, and record promises to pay. |
+| **Operations** (healthcare, automotive, real estate) | Book appointments, test drives, and site visits. |
+| **HR and recruitment** | Screen candidates and schedule interviews at scale. |
+
+### 1.3 Supported channels
+
+| Channel | Notes |
+|---|---|
+| **Website** | Embedded widget with your layout, colours, and launcher. Supports optional voice conversations. |
+| **WhatsApp** | Text only. Messages sent more than 24 hours after the customer's last message use approved templates. |
+| **Messenger** | Text conversations from your Facebook Page. |
+| **Instagram** | Text conversations from your Instagram business account. |
+| **Slack** | For internal helpdesks and employee-facing processes. |
+
+---
+
+## 2. Business value
+
+### 2.1 Why businesses use chatbots
+
+| Outcome | How chatbots deliver it |
+|---|---|
+| **Revenue** | Every enquiry is answered and qualified instantly, so no lead goes cold waiting for business hours. |
+| **Cash flow** | Reminders share the amount, due date, and payment link, and record when the customer plans to pay. |
+| **Conversion** | Follow-up nudges and Voice AI calls bring back customers who drop off mid-conversation. |
+| **Retention** | Customers reach a person quickly when they need one, and are kept informed while they wait. |
+| **Efficiency** | The AI resolves routine requests end to end, lowering the cost to serve. |
+| **Governance** | Role-based access, domain whitelisting, consent, and audit logs let you scale across teams with confidence. |
+
+### 2.2 Common use cases
+
+| Use case | What the chatbot does | Measure success by |
+|---|---|---|
+| Customer support | Resolves order, account, and service requests, and escalates the rest | Resolution rate, CSAT |
+| FAQ handling | Answers policy, pricing, and product questions from your knowledge base | Deflected tickets |
+| Lead qualification | Asks qualifying questions, assesses fit, and routes leads to sales | Qualified leads |
+| Meeting booking | Books demos and consultations into your team's calendar | Meetings booked |
+| Appointments and reminders | Books, reschedules, and sends reminders for clinics, service centres, and site visits | Slots filled, no-show rate |
+| Payment collections | Shares dues and payment links, and records promises to pay | On-time payments |
+
+---
+
+## 3. How a conversation works
+
+### 3.1 The conversation journey
+
+<Steps>
+  <Step title="The customer starts a chat">
+    On your website or a connected channel.
+  </Step>
+  <Step title="The chatbot recognises the customer">
+    It looks the customer up in your Audience and asks only for the details it doesn't already have. See section 5.4.
+  </Step>
+  <Step title="The AI handles the request">
+    It answers questions, books slots, checks status, and captures structured data using your tools.
+  </Step>
+  <Step title="A person steps in when needed">
+    The conversation is escalated to your team with an AI summary. See section 5.6.
+  </Step>
+  <Step title="The conversation is rated and recorded">
+    The customer is asked for a CSAT rating, outputs are sent to your webhook, and results appear on your dashboard (section 7).
+  </Step>
+</Steps>
+
+### 3.2 Conversation statuses
+
+| Status | Meaning |
+|---|---|
+| **AI handling** | The chatbot is in the conversation. Anyone with access can take over at any time. |
+| **Waiting for a person** | The chat has been escalated and is waiting for your team. A live timer shows how long the customer has waited. |
+| **Assigned** (shown as the agent's name) | A team member owns the chat, and the AI is paused. |
+| **Contact back** | No one picked up within 5 minutes. The customer was told your team will contact them. |
+| **Resolved** | The chat is closed and a CSAT rating has been requested. If the customer writes again, the AI replies first. |
+
+### 3.3 Escalation timeline
+
+| Time after escalation | What happens |
+|---|---|
+| **0 minutes** | The customer receives the holding message. Everyone with escalation access is notified. |
+| **2 minutes** (no one has taken over) | The customer receives a "still trying to connect you" update. |
+| **5 minutes** (still not connected) | The customer is told your team will contact them soon, and the AI offers to keep helping. The chat is marked **Contact back**. |
+| **Any time** | A team member takes over or is assigned. The timer stops, and the customer sees that a person has joined. |
+
+<Tip>
+  **Recommended default:** keep all three escalation triggers (section 5.6) on for customer-facing chatbots. Customers who ask for a person and can't reach one are the most likely to leave a low CSAT score.
+</Tip>
+
+---
+
+## 4. Setting up a chatbot
+
+### 4.1 Setup steps
+
+<Steps>
+  <Step title="Create a chatbot">
+    Go to **Chatbots › Create Agent**. Create one chatbot per business process and describe its goal and behaviour, or start from a template (section 4.2).
+  </Step>
+  <Step title="Configure the conversation">
+    In **Configurations**, set the model, customer identity capture, follow-up nudges, CSAT, and escalation. See section 5.
+  </Step>
+  <Step title="Define outputs, dispositions, and analysis">
+    In **Outputs & Analysis**, choose what data each conversation captures and how outcomes are labelled. See section 5.7.
+  </Step>
+  <Step title="Apply your branding">
+    In **Branding**, choose a layout template, launcher, colours, and terms. See section 5.8.
+  </Step>
+  <Step title="Give your team access">
+    In **Admin › Roles & Permissions**, turn on **Handle escalations** for the roles that will take over conversations.
+  </Step>
+  <Step title="Deploy">
+    In **Deploy**, connect your channels, add the website embed code, whitelist your domains, and set your webhook. See section 5.9.
+  </Step>
+</Steps>
+
+### 4.2 Industry templates
+
+Start from a template, then adapt the goal, fields, and dispositions to your business.
+
+<Tabs>
+  <Tab title="Clinic appointments">
+    **Goal:** Book, reschedule, and cancel appointments from open slots. Give no medical advice.
+
+    | | |
+    |---|---|
+    | **Fields to collect** | `mobile_number`, `name`, `email` |
+    | **Outputs** | `patient_name`, `appointment`, `doctor`, `request` |
+    | **Dispositions** | Booked, Rescheduled, Cancelled, Callback created, No response |
+    | **Escalate when** | The patient asks for a person, or asks about test results. |
+  </Tab>
+  <Tab title="Payment collections">
+    **Goal:** Remind customers of the amount and due date, share the payment link, and record when they plan to pay.
+
+    | | |
+    |---|---|
+    | **Fields to collect** | `mobile_number`, `name` |
+    | **Outputs** | `consumer_no`, `bill_amount`, `due_date`, `plan_to_pay` |
+    | **Dispositions** | Paid, Promise to pay, Disputed, No response |
+    | **Escalate when** | The customer disputes the amount or is frustrated. |
+  </Tab>
+  <Tab title="Lead qualification">
+    **Goal:** Understand what the visitor is trying to solve, assess fit, and book a demo for qualified leads.
+
+    | | |
+    |---|---|
+    | **Fields to collect** | `mobile_number`, `name`, `email`, `company_name` |
+    | **Outputs** | `use_case`, `team_size`, `timeline`, `budget`, `qualified` |
+    | **Dispositions** | Demo booked, Not a fit, Nurture, Callback created |
+    | **Escalate when** | The visitor asks for sales or wants to negotiate pricing. |
+  </Tab>
+  <Tab title="Automotive test drives">
+    **Goal:** Confirm model interest and book a showroom or home test drive.
+
+    | | |
+    |---|---|
+    | **Fields to collect** | `mobile_number`, `name`, `city` |
+    | **Outputs** | `model`, `preferred_date`, `location` |
+    | **Dispositions** | Test drive booked, Not interested, Callback created |
+    | **Escalate when** | The customer requests a home test drive or a price discussion. |
+  </Tab>
+  <Tab title="Candidate screening">
+    **Goal:** Check interest, experience, notice period, CTC, and location, then shortlist.
+
+    | | |
+    |---|---|
+    | **Fields to collect** | `mobile_number`, `name`, `email` |
+    | **Outputs** | `notice_period`, `current_ctc`, `location`, `fit` |
+    | **Dispositions** | Shortlisted, Rejected, Interview scheduled |
+    | **Escalate when** | The candidate wants to discuss salary or the role. |
+  </Tab>
+</Tabs>
+
+---
+
+## 5. Configuration reference
+
+### 5.1 Model & voice
+
+| Setting | What it does |
+|---|---|
+| **LLM Configuration** | Choose the provider and model. **Temperature** controls how varied replies are: lower values give focused, consistent answers, and higher values give more varied ones. |
+| **Enable voice conversations** | Lets website visitors speak to the chatbot through their microphone and hear spoken replies. WhatsApp stays text-only. |
+
+### 5.2 General
+
+| Setting | What it does |
+|---|---|
+| **Timezone** | Used for the dates and times the chatbot mentions to customers. |
+| **Enable Suggested Questions** | Shows up to four starter questions so customers can begin without typing. |
+| **Enable Menu Options** | Shows tap-to-reply options, generated from the conversation, under the chatbot's messages. |
+| **Media Support** | Lets customers share PDF, DOCX, TXT, CSV, XLSX, and PPTX files. |
+
+### 5.3 Customer satisfaction (CSAT)
+
+CSAT is on by default for new chatbots. The customer is asked to rate the conversation when it ends.
+
+| Option | Choices |
+|---|---|
+| **Send when** | Conversation ends or is resolved · Only after a person resolves |
+| **Scale** | 1 to 5 stars · Thumbs up / down |
+| **Question** | The text shown to the customer, for example *"How was your experience today?"* |
+
+The **CSAT score** is the percentage of ratings that are 4 or 5 stars.
+
+### 5.4 Customer identity capture
+
+When this is on, the chatbot checks your Audience at the start of every conversation and asks only for missing details, one at a time. Each answer is saved to the customer's record.
+
+| | |
+|---|---|
+| **Input fields** | Choose fields such as name, email, or company name from your central input variables, and set the order they're asked in. |
+| **Mobile number** | Always collected, and always asked first. |
+| **Audience** | An audience named after the chatbot is created automatically. You can use it in Voice AI campaigns, other chatbots, and automations. |
+| **Source tracking** | Each value records where it came from: Web, WhatsApp, manual update, Excel upload, or API. |
+| **When off** | Website visitors are saved as anonymous contacts and merged into a named contact once they're identified. |
+
+<Note>
+  **Compliance:** collect only the fields your process needs, and make sure your Terms & Conditions (see section 5.8) explain how customer details are used.
+</Note>
+
+### 5.5 Auto follow-up nudges
+
+Re-engage customers who stop replying, both during and after the conversation.
+
+#### Inactivity handling
+
+Prompts the customer inside the open chat.
+
+| Field | Options |
+|---|---|
+| **Send After** | A number, for example 2 |
+| **Unit** | Minute · Hour |
+| **Type** | Fixed Reply · Dynamic Reply |
+| **Message** | Your own text (Fixed), or generated from the conversation (Dynamic) |
+
+#### Scheduled nudges
+
+Run as follow-up tasks after the conversation ends. Add as many as you need. Each one is sent only if the customer hasn't replied to the previous one.
+
+| Field | Options |
+|---|---|
+| **Send After** | A number, for example 5 |
+| **Unit** | Minute · Hour · Day |
+| **Type** | **Fixed Reply**: a message you write · **Dynamic Reply**: written by the AI from the conversation · **Voice Agents**: a Voice AI agent calls the customer |
+
+<Tip>
+  **Recommended default:** for high-value processes such as bookings and collections, send a Dynamic Reply after 1 hour and a Voice Agents call after 1 day.
+</Tip>
+
+### 5.6 Human hand-off
+
+**Enable Escalation to a Person.** When this is on, the chatbot hands the conversation to your team when a person is needed. Users without permission to change this setting see it disabled. Admins manage access in **Admin › Roles & Permissions**.
+
+**When to escalate** (choose one or more):
+
+- **Customer asks for a person.** This also shows a **Talk to a person** option in the website widget.
+- **AI can't answer after 3 tries.** Three fallback replies in a row.
+- **Customer is frustrated.** Detected from the customer's recent messages.
+
+**Messages** (all editable):
+
+| When | Default message |
+|---|---|
+| **Holding message** | "I've let our team know. Someone will join shortly." |
+| **After 2 minutes** | "Thanks for waiting. We're still trying to connect you with someone." |
+| **After 5 minutes** | "Sorry, no one is free right now. We'll contact you soon on `{mobile_number}`." |
+
+See section 3.3 for what happens at each stage.
+
+### 5.7 Outputs and analysis
+
+| Tab | What it does |
+|---|---|
+| **Outputs** | Structured fields extracted from each conversation. Each field can also be saved to the Audience. |
+| **Dispositions** | How each conversation ended. The AI sets one, and an agent picks one when resolving an escalated chat. |
+| **Analysis** | AI summary, next best action, sentiment, customer intent, and escalation reason, plus your own custom analysis questions. |
+
+**Example: structured outputs for Clinic Appointment Booking**
+
+| Field | Type | Example |
+|---|---|---|
+| `patient_name` | Text | Ritika Sharma |
+| `appointment` | Date & time | Thu 19 Nov, 11:00 |
+| `doctor` | Text | Dr. Mehra |
+| `request` | Choice | Reschedule |
+
+### 5.8 Branding
+
+| Section | What it does |
+|---|---|
+| **Layout Template** | Floating Bubble, Side Panel, Full Page, or Inline Embed. |
+| **Placement & Launcher** | Where the launcher sits and how it looks. |
+| **Appearance** | Colour theme and brand colours. **Enable White Label** removes UnleashX branding on eligible plans. **Terms & Conditions** sets the message customers agree to before chatting. |
+
+### 5.9 Deploy
+
+| Setting | What it does |
+|---|---|
+| **Channels** | Publish to your website, WhatsApp, and other connected channels. |
+| **Webhook URL (Post Conversation)** | After each conversation, outputs, analysis, CSAT, and hand-off details are sent to this URL. |
+
+**Sample webhook payload**
+
+```json
+{
+  "chatbot": "Clinic Appointment Booking",
+  "session_id": "7c21e9a04f1b",
+  "channel": "web",
+  "contact": { "name": "Ritika Sharma", "mobile_number": "+919820041736" },
+  "status": "resolved",
+  "escalated": true,
+  "escalation_reason": "customer_asked_for_person",
+  "wait_seconds": 96,
+  "assignee": "Kavya Nair",
+  "resolved_by": "agent",
+  "disposition": "Rescheduled",
+  "csat": 5,
+  "outputs": { "appointment": "2026-11-19T17:30", "doctor": "Dr. Mehra" }
+}
+```
+
+---
+
+## 6. Working with conversations
+
+### 6.1 The Conversations inbox
+
+All conversations appear under **Chatbots › Conversations**, across every chatbot you can access. Each chatbot also has its own **Conversations** tab that shows only its chats.
+
+| | |
+|---|---|
+| **Tabs** | **Waiting**, **Mine**, **AI**, and **All**, each with a count. |
+| **Filters** | Chatbot, Channel, and Assignee, plus search by name or phone number. |
+| **Indicators** | A green **+N** chip shows new messages. A green dot shows that the customer is in the chat right now. |
+
+### 6.2 Taking over a conversation
+
+<Steps>
+  <Step title="Open the chat">
+    From the **Waiting** tab, a notification, or the alert banner.
+  </Step>
+  <Step title="Get up to speed">
+    Read the AI summary and the transcript. Expand any tool call to see its input and output.
+  </Step>
+  <Step title="Click Take over">
+    The AI stops replying, and the customer sees that you've joined.
+  </Step>
+  <Step title="Reply to the customer">
+    Type a reply, or use the chatbot's **Quick replies**.
+  </Step>
+</Steps>
+
+### 6.3 Notes
+
+Switch the composer to **Note** to write notes that customers never see.
+
+| Visibility | Who can see it |
+|---|---|
+| **Everyone with access** | All team members who can open the chat. |
+| **Only me** | Only you. A private note. |
+
+### 6.4 Finishing a conversation
+
+| Action | What happens |
+|---|---|
+| **Hand back to AI** | You leave the chat, and the AI continues, using your messages and an optional note as context. |
+| **Assign** | Pass the chat to a teammate. |
+| **Resolve** | Close the chat and request a CSAT rating. |
+| **Reopen** | Reopen a resolved chat to message the customer again. |
+
+### 6.5 Customer profile
+
+The panel beside each chat shows the customer's details, tags, and next best action, with three tabs:
+
+- **Sessions**: every conversation with this customer, across chatbots.
+- **Activity**: a timeline of key events.
+- **Notes**: notes about the customer.
+
+Click **View full profile** for a full-page view.
+
+### 6.6 Notifications
+
+Users with the **Handle escalations** permission get a bell notification and an on-screen alert for every new escalation and **Contact back** on the chatbots they can view.
+
+---
+
+## 7. Dashboards and reporting
+
+### 7.1 Where to find them
+
+Each chatbot has a **Dashboard** tab. **Insights › Chatbots** shows all chatbots together. Filter by Chatbot, Date, Status, and Channel.
+
+### 7.2 Metrics
+
+| Metric | Description |
+|---|---|
+| **Total conversations** | All conversations in the selected period. |
+| **Resolution rate** | Share of conversations resolved. |
+| **CSAT score** | Share of 4 and 5 star ratings, with average rating, response rate, and trend. |
+| **Escalated to a person** | Number and share of conversations escalated. |
+| **Avg wait for a person** | Time from escalation to take-over. |
+| **Contact back needed** | Escalations not picked up within 5 minutes. |
+| **Resolved by a person vs by AI** | How conversations were closed. |
+
+### 7.3 Charts and tables
+
+- Conversations over time, including escalations
+- Distribution by channel, with CSAT
+- Dispositions and escalation reasons, with CSAT
+- Peak hours, including the escalated share
+- CSAT rating distribution, and AI-resolved vs person-resolved CSAT
+- Escalations by chatbot, with CSAT
+- Agents handling escalations, with CSAT
+
+### 7.4 Exports
+
+Conversation exports and the webhook (section 5.9) include status, chatbot, escalation reason and time, wait time, contact back, assignee, first reply time, resolved by, CSAT, and captured customer fields.
+
+<Note>
+  Private notes are never exported.
+</Note>
+
+---
+
+## 8. Security, permissions and compliance
+
+| Control | How it works |
+|---|---|
+| **Role-based access** | The **Handle escalations** permission (Chatbots module, on by default) controls who can take over, reply, assign, hand back, and resolve conversations. |
+| **Scoped visibility** | Users see conversations, customer history, and notifications only for the chatbots their role can view. |
+| **Audit trail** | Configuration and permission changes are recorded in **Configuration Logs**. |
+| **Domain whitelisting** | The website widget runs only on domains you approve. |
+| **Consent** | Customers see your Terms & Conditions before chatting. |
+| **White label** | Remove UnleashX branding on eligible plans. |
+| **WhatsApp compliance** | Messages outside the 24-hour window use approved templates. |
+
+---
+
+## 9. FAQs
+
+<AccordionGroup>
+  <Accordion title="Does the AI keep replying after someone takes over?">
+    No. The AI pauses from the moment a person takes over or is assigned, and resumes only if the chat is handed back.
+  </Accordion>
+  <Accordion title="What happens if no one picks up an escalated chat?">
+    The customer gets an update at 2 minutes. At 5 minutes they're told your team will contact them, the AI offers to keep helping, and the chat is marked **Contact back**. See section 3.3.
+  </Accordion>
+  <Accordion title="Will returning customers be asked for their details again?">
+    No. The chatbot checks the Audience first and asks only for missing fields.
+  </Accordion>
+  <Accordion title="Can I use chatbot contacts in Voice AI campaigns?">
+    Yes. Contacts are saved to an Audience that's shared across Voice AI, chatbots, and automations.
+  </Accordion>
+  <Accordion title="Is CSAT on for existing chatbots?">
+    CSAT is on by default for new chatbots. For existing ones, turn it on in **Configurations › Customer Satisfaction (CSAT)**.
+  </Accordion>
+  <Accordion title="Who can see private notes?">
+    Only the person who wrote them. Private notes are never shown to customers or included in exports.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## 10. Glossary
+
+| Term | Definition |
+|---|---|
+| **Audience** | The central contact list shared across Chatbots, Voice AI, campaigns, and automations. |
+| **Escalation** | Moving a conversation from the AI to your team. |
+| **Take over** | A team member becoming the owner of a conversation. The AI pauses. |
+| **Hand back** | Returning a conversation from a team member to the AI. |
+| **Contact back** | The status for escalations not picked up within 5 minutes. The customer is promised a follow-up. |
+| **Disposition** | The label describing how a conversation ended. |
+| **Structured outputs** | Data fields the chatbot extracts from each conversation. |
+| **Input variables** | Central fields (name, mobile number, email, and so on) used to capture customer details. |
+| **Nudge** | An automated follow-up sent when a customer stops replying. |
+| **CSAT** | Customer Satisfaction score: the share of 4 and 5 star ratings. |
+| **White label** | Removing UnleashX branding from the customer-facing widget. |

@@ -1,14 +1,32 @@
 ---
 title: "December 2026"
-description: "Release 2026.12.1"
+description: "Releases 2026.12.1 and 2026.12.2"
 hideFooterPagination: true
 ---
+
+<Update label="December 9, 2026" description="Release 2026.12.2" tags={["Voice AI", "Automations"]} rss={{ title: "Multilingual voice agents, IVR detection, automation trigger conditions" }}>
+
+## Multilingual voice agents
+
+A single voice agent can now speak several languages. Add the languages you need in the **Languages, transcriber and voice** step, and give each one its own transcriber, voice, and regional accent. Calls start in the default language, and callers can switch to any other language during the call. You can choose whether they're allowed to switch back. Every language uses your main prompt unless you write an override for it.
+
+When a call switches language, the agent for the new language introduces itself with a **hand-in message**, for example *"Hello, I'm Priya. I'll now continue this conversation in Hindi from here."* Each language can have its own agent name, and default hand-in messages are provided in English, Hindi, Marathi, Tamil, and Gujarati.
+
+## Automation trigger conditions
+
+Automations can now run only when the triggering event matches conditions you set. Add conditions on the trigger's fields, such as a chatbot's CSAT score, combining them with AND and OR. For example, an automation can alert your team only when a customer gives a low rating. A trigger with no conditions runs on every event, as before.
+
+### Voice AI
+
+**IVR detection**: Voicemail detection now also recognises automated phone menus (IVR), so the agent doesn't talk to a recording. It works alongside the existing voicemail message.
+
+</Update>
 
 <Update label="December 4, 2026" description="Release 2026.12.1" tags={["Chatbots", "Platform", "Billing", "Voice AI"]} rss={{ title: "Human handoff for chatbots, AI-suggested replies, API key controls, scheduled reports" }}>
 
 ## Human handoff for chatbots
 
-Chatbots can now hand a conversation to your team. Turn on **Enable Escalation to a Person** and choose when to escalate: when the customer asks for a person, when the AI can't answer after three tries, or when the customer is frustrated. Escalated chats land in **Chatbots › Conversations**, where a teammate takes over with the full transcript and an AI summary, replies directly, and hands the chat back to the AI when they're done. Customers get a holding message straight away and an update at 2 minutes. If nobody joins within 5 minutes, they're told your team will contact them and the chat is marked **Contact back**. Access is controlled by the new **Handle escalations** permission. See [Working with conversations](/chatbots/conversations).
+Chatbots can now hand a conversation to your team. Turn on **Enable Escalation to a Person** and choose when to escalate: when the customer asks for a person, when the AI can't answer after three tries, or when the customer is frustrated. Escalated chats land in **Chatbots › Conversations**, where a teammate takes over with the full transcript and an AI summary, replies directly, and hands the chat back to the AI when they're done. Customers get a holding message straight away and an update at 2 minutes. If nobody joins within 5 minutes, they're told your team will contact them and the chat is marked **Contact back**. Access is controlled by the new **Handle escalations** permission. See the [Chatbots guide](/faqs/chatbots).
 
 ## Quick replies and AI-suggested replies
 

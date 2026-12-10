@@ -212,20 +212,7 @@
         "tab": "Chatbots",
         "groups": [
           {
-            "group": "Guide",
-            "pages": [
-              "chatbots/overview",
-              "chatbots/how-it-works",
-              "chatbots/setup",
-              "chatbots/configuration",
-              "chatbots/conversations",
-              "chatbots/dashboards",
-              "chatbots/security",
-              "chatbots/faqs"
-            ]
-          },
-          {
-            "group": "API",
+            "group": "Chatbots",
             "pages": [
               "api-reference/chatbots"
             ]
@@ -431,6 +418,7 @@
               "faqs/telnyx-integration",
               "faqs/vobiz-integration",
               "faqs/campaigns",
+              "faqs/chatbots",
               "faqs/agent-evaluation",
               "faqs/billing",
               "faqs/api"
@@ -511,5 +499,39 @@
     "playground": {
       "proxy": false
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/chatbots/overview",
+      "destination": "/faqs/chatbots"
+    },
+    {
+      "source": "/chatbots/how-it-works",
+      "destination": "/faqs/chatbots"
+    },
+    {
+      "source": "/chatbots/setup",
+      "destination": "/faqs/chatbots"
+    },
+    {
+      "source": "/chatbots/configuration",
+      "destination": "/faqs/chatbots"
+    },
+    {
+      "source": "/chatbots/conversations",
+      "destination": "/faqs/chatbots"
+    },
+    {
+      "source": "/chatbots/dashboards",
+      "destination": "/faqs/chatbots"
+    },
+    {
+      "source": "/chatbots/security",
+      "destination": "/faqs/chatbots"
+    },
+    {
+      "source": "/chatbots/faqs",
+      "destination": "/faqs/chatbots"
+    }
+  ]
 }
