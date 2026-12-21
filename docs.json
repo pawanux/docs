@@ -61,6 +61,7 @@
                 "pages": [
                   "mcp/slack",
                   "mcp/slack-bot",
+                  "mcp/telegram-bot",
                   "mcp/gmail",
                   "mcp/outlook",
                   "mcp/zoho-mail",
