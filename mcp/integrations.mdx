@@ -362,6 +362,13 @@ For every integration below, use this pattern:
 
     **Links:** [MCP doc](/mcp/slack) · [Slack Web API](https://api.slack.com/web)
   </Accordion>
+  <Accordion title="Telegram Bot">
+    **What it does:** deploys a chatbot on Telegram behind a bot created with @BotFather. Its webhook receives one-to-one messages; pre-chat questions, follow-up nudges and inbox takeover work as they do on WhatsApp. No MCP tools: it is a channel, not a tool server.
+
+    **Authentication:** the bot's token from @BotFather (`<bot id>:<secret>`), checked with `getMe`; each connection's webhook carries its own secret token.
+
+    **Links:** [MCP doc](/mcp/telegram-bot) · [Telegram Bot API](https://core.telegram.org/bots/api)
+  </Accordion>
   <Accordion title="Transcription">
     **Main operations:** speech-to-text conversion and transcript processing.
 

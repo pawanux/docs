@@ -1,0 +1,260 @@
+---
+title: "Telegram Bot"
+icon: "telegram"
+description: "Deploy your UnleashX chatbot on Telegram, so it answers everyone who messages your Telegram bot."
+tags: [mcp, telegram, chatbot, deployment, integration]
+---
+
+# Telegram Bot
+
+> **In one line:** Create a bot with @BotFather in Telegram (or use one you already have), paste its token into UnleashX, and your chatbot answers everyone who messages that bot.
+
+| | |
+|---|---|
+| **Category** | Deployment channel |
+| **Authentication** | Bot token from @BotFather |
+| **Setup time** | ~3 minutes |
+| **Difficulty** | Easy |
+| **Best for** | Businesses whose customers are on Telegram and want a chatbot that answers them around the clock |
+
+## 1. Overview
+
+Telegram Bot connects a Telegram bot to your chatbot. When someone messages the bot, your chatbot answers in the same chat, the way it does on WhatsApp:
+
+- It asks your chatbot's **pre-chat questions** (name, mobile number and so on) as ordinary messages.
+- It sends your **follow-up nudges** when the person goes quiet.
+- Your team can **take over** the conversation from the chat inbox and reply themselves.
+
+All you need from Telegram is the bot's **token**: a password-like key that BotFather, Telegram's official bot for managing bots, gives you. Section 3 shows how to create a new bot and get its token. Section 4 shows how to find the token of a bot you already have.
+
+## 2. What you'll need
+
+- The **Telegram app** on your phone or computer, signed in to your account.
+- A **chatbot in UnleashX** with **Telegram** selected as one of its channels.
+- A **bot token** from @BotFather, from Section 3 or Section 4.
+
+<Warning>
+If there is no **Telegram** section on the Deploy step, Telegram isn't selected as a channel for this chatbot. Go back to the chatbot's basic details, add **Telegram** to its channels, then return to Deploy.
+</Warning>
+
+## 3. Create a new bot and get its token
+
+Use these steps if you don't have a Telegram bot yet. If you already have one, skip to [Section 4](#4-get-the-token-of-a-bot-you-already-have).
+
+<Steps>
+<Step title="Open @BotFather">
+In Telegram, search for **@BotFather** and open it. It's Telegram's official bot for managing bots, and has a blue verified check mark next to its name. Tap **Start** if this is your first time.
+
+<Warning>
+Use only the verified **@BotFather**. Accounts with similar names are not Telegram, and you should never send them your token.
+</Warning>
+</Step>
+<Step title="Send /newbot">
+Send the message `/newbot`. BotFather replies by asking what to call your bot.
+</Step>
+<Step title="Choose the bot's name">
+Send the **display name** people will see in their chat list and at the top of the chat, for example `Acme Support`. It can contain spaces, and you can change it later.
+</Step>
+<Step title="Choose the bot's username">
+Send a **username** for the bot. This is its address on Telegram, as in `t.me/<username>`. The username:
+
+| Rule | Example |
+|---|---|
+| Must end in `bot` | `AcmeSupportBot` or `acme_support_bot` |
+| Is 5 to 32 characters long | |
+| Uses only Latin letters, numbers and underscores | No spaces, dots or hyphens |
+| Must not already be taken | If it is, BotFather asks you to try another one |
+
+<Note>
+You **can't change a bot's username later**, so pick it carefully. It's what you'll share with your customers.
+</Note>
+</Step>
+<Step title="Copy the token">
+BotFather replies with a message that congratulates you on the new bot. It includes a link to the bot and its **token**, which looks like this:
+
+```
+4839574812:AAFD39kkdpWt3ywyRZergyOLMaJhac60qc
+```
+
+That's a number, a colon (`:`), then a long string of letters, numbers, `-` and `_`. Tap the token to copy it, or press and hold to select it. Copy the **whole** token, including the number before the colon.
+</Step>
+</Steps>
+
+<Warning>
+**Treat the token like a password.** Anyone who has it can control your bot. Paste it only into UnleashX, and don't share it in chats, emails or screenshots.
+</Warning>
+
+## 4. Get the token of a bot you already have
+
+If you made a bot earlier, you don't need a new one: BotFather can show you its token again.
+
+<Steps>
+<Step title="Open @BotFather and send /mybots">
+Open the verified **@BotFather** chat and send `/mybots`. BotFather replies **"Choose a bot from the list below:"** with one button for each bot you've created on this Telegram account. Each button is labelled with the bot's username.
+
+![BotFather's reply to /mybots: "Choose a bot from the list below:" with a button for each bot](/images/mcp/telegram-bot/01-mybots-list.png)
+</Step>
+<Step title="Pick your bot">
+Tap the button with your bot's `@username`. BotFather replies **"Here it is: … What do you want to do with the bot?"** and shows these buttons:
+
+| Button | What it does |
+|---|---|
+| **API Token** | Shows the bot's token. This is the one you need. |
+| **Edit Bot** | Changes the bot's name, description, about text and profile picture |
+| **Bot Settings** | More settings for the bot |
+| **Payments** | Telegram payments, not needed for UnleashX |
+| **Transfer Ownership** | Gives the bot to another Telegram account |
+| **Delete Bot** | Deletes the bot for good. **Don't** tap this. |
+
+![The bot's menu in BotFather: API Token, Edit Bot, Bot Settings, Payments, Transfer Ownership, Delete Bot](/images/mcp/telegram-bot/02-bot-menu.png)
+</Step>
+<Step title="Tap API Token">
+Tap **API Token**. BotFather replies **"Here is the token for bot …"**, followed by the token and a warning that anyone with the token can control your bot.
+
+![BotFather showing the bot's token (blurred here), with the Revoke current token and Back to Bot buttons](/images/mcp/telegram-bot/03-api-token.png)
+</Step>
+<Step title="Copy the token">
+Tap the token to copy it, then paste it into UnleashX as in [Section 5](#5-connect-on-unleashx). Copy the **whole** token: the number, the colon and everything after it.
+</Step>
+</Steps>
+
+<Warning>
+**Don't tap Revoke current token.** That button, under the token, makes a new token and stops the current one at once. If the bot is already connected to UnleashX, it stops replying until you connect it again with the new token. Use it only if your token has leaked.
+</Warning>
+
+<Tip>
+**Don't see your bot in `/mybots`?** Bots belong to the Telegram account that created them. Sign in with that account, or ask whoever created the bot to send you its token over a secure channel.
+</Tip>
+
+<Info>
+BotFather also has a **Mini App**, a point-and-tap screen with the same options as the chat commands. If you see an **Open** button in the BotFather chat, you can use it to create bots and see their tokens instead of typing commands.
+</Info>
+
+## 5. Connect on UnleashX
+
+<Steps>
+<Step title="Open the Deploy step">
+Open your chatbot in UnleashX and go to the **Deploy** step.
+</Step>
+<Step title="Expand Telegram">
+Find the **Telegram** section, which says "Connect a Telegram bot to reply to the people who message it with this chatbot." It shows **Setup required** until it's connected.
+</Step>
+<Step title="Click Connect Telegram">
+This opens the **Telegram setup** dialog.
+</Step>
+<Step title="Paste the token">
+Paste the token from Section 3 or Section 4 into the **Bot token** field, then click **Connect Telegram**.
+</Step>
+<Step title="Check that it's connected">
+You'll see **Telegram connected successfully.** The Telegram section now shows the bot's `@username` and a **Connected** badge.
+</Step>
+</Steps>
+
+<Tip>
+**Test it straight away.** Open `t.me/<your bot's username>` on your phone, tap **Start**, and send a message. Your chatbot should reply within a few seconds.
+</Tip>
+
+## 6. How people reach your chatbot on Telegram
+
+Share the bot's link wherever your customers are: your website, social profiles, emails, QR codes and receipts.
+
+```
+https://t.me/<your bot's username>
+```
+
+When someone opens the link, Telegram shows a **Start** button. Tapping it begins the conversation, and your chatbot replies with its greeting or its first pre-chat question.
+
+<Note>
+**Telegram bots can't message someone first.** A person has to open your bot and send a message, or tap **Start**, before your chatbot can talk to them. Follow-up nudges only go to people who have already chatted with the bot.
+</Note>
+
+### What the bot understands
+
+| People send | What happens |
+|---|---|
+| Text messages | Answered by your chatbot |
+| Photos | Passed to your chatbot, with the caption if there is one |
+| Files: PDF, DOCX, TXT, CSV, XLSX, PPTX | Passed to your chatbot |
+| Voice messages and audio files | Passed to your chatbot |
+| A shared contact (**Share my phone number**) | Read as their phone number, which is handy for the mobile number pre-chat question |
+| Stickers, GIFs, videos, video messages, locations, polls | The bot replies that this type of message isn't supported and asks them to type instead |
+
+Files can be up to **16 MB**. Larger files get a reply saying the file is too large.
+
+### What the bot ignores
+
+- **Groups and channels.** The bot only answers one-to-one chats. If someone adds it to a group, it stays silent there.
+- **Other bots.** Messages sent by bots are never answered.
+
+### Conversations, nudges and takeover
+
+- **One conversation per person per day.** Messages from the same person within 24 hours continue the same conversation. After 24 hours of silence, their next message starts a new one.
+- **Pre-chat questions** are asked as normal messages. People answer by typing, or type **skip** for optional questions.
+- **Follow-up nudges** are sent as Telegram messages. A **voice call** nudge calls the mobile number the person gave in pre-chat. If they didn't give one, the call is skipped.
+- **Team takeover** works from the **Chat inbox**: open the Telegram conversation, take it over, and your replies go out through the bot.
+
+## 7. Permissions & data access
+
+**The bot CAN:**
+- Receive messages that people send to it in one-to-one chats.
+- Reply to those people, including follow-up nudges and replies from your team.
+- Download the photos, files and voice messages people send it, so your chatbot can read them.
+
+**The bot CANNOT:**
+- Read your personal Telegram chats. The bot is a separate account, not you.
+- Message anyone who hasn't started a chat with it.
+- Read or reply in groups or channels.
+
+**To disconnect:** On the Deploy step, open **Telegram** and click **Disconnect**. UnleashX stops receiving the bot's messages and deletes the token it stored. The bot itself stays on Telegram, and you can connect it again later by pasting its token. To delete the bot completely, use `/mybots` in @BotFather.
+
+<Note>
+**One bot, one chatbot.** A chatbot has one Telegram bot at a time, and a bot answers for one chatbot:
+- Connecting a new bot replaces the chatbot's current one.
+- Connecting the same bot to a different chatbot moves it there.
+- A bot connected here stops working in Telegram **workflows** that use the same bot. Use a separate bot for each.
+</Note>
+
+## 8. Troubleshooting
+
+| Problem | What it means | How to fix it |
+|---|---|---|
+| No **Telegram** section on the Deploy step | Telegram isn't selected as a channel for this chatbot | Add **Telegram** to the chatbot's channels, then return to Deploy |
+| "That doesn't look like a bot token" | Only part of the token was copied, or something else was pasted | Copy the whole token again from @BotFather. It's a number, a colon, then a long string |
+| "The bot token is not valid. Copy it again from BotFather." | The token was revoked or mistyped | Get the bot's current token with `/mybots` (Section 4) and paste it again |
+| "Telegram could not set the bot's webhook" | Telegram refused to send this bot's messages to UnleashX | Wait a minute and try again. If it keeps failing, contact UnleashX support |
+| The bot stopped replying after working before | The token was revoked in @BotFather, or the bot was connected to another chatbot | Connect again with the bot's current token |
+| A person gets no reply at all | They messaged in a group, or haven't sent a message yet | Ask them to open `t.me/<your bot>` and message it one to one |
+| "That type of message isn't supported" | They sent a sticker, GIF, video, location or poll | Ask them to type their message, or send a photo or a supported file |
+| A nudge never arrived | The person blocked the bot, or hasn't chatted with it yet | Telegram doesn't deliver bot messages to people who blocked the bot |
+| A Telegram workflow using the same bot stopped | A bot connected to a chatbot can't also be used by a workflow | Create a second bot with `/newbot` for the workflow |
+
+For general connector issues, see [/mcp/integrations](/mcp/integrations).
+
+## 9. Frequently asked questions
+
+**Is it free?**
+Yes. Creating Telegram bots is free, and so is people messaging them. You don't need Telegram Premium.
+
+**Can the chatbot reply from my own Telegram number instead of a bot?**
+No. On Telegram, your chatbot replies as a bot that you create with @BotFather. Give the bot your business's name and picture, and share its `t.me` link.
+
+**Can I change the bot's name and picture?**
+Yes, in @BotFather: send `/mybots`, pick the bot and choose **Edit Bot**. From there you can change its name, description, about text and profile picture. Changes show up in Telegram right away, and you don't need to reconnect in UnleashX. The **username** can't be changed.
+
+**What do people see before they press Start?**
+The bot's **description**, under "What can this bot do?". Set it in @BotFather (`/mybots`, then **Edit Bot**) to tell people what your chatbot helps with.
+
+**Is my bot token stored safely?**
+The token is stored on UnleashX's servers and is never shown again in the app. When you disconnect, it is deleted. If you think it has leaked, open the bot in `/mybots`, tap **API Token**, then **Revoke current token**, and connect again with the new token.
+
+**I lost my token. Do I need a new bot?**
+No. Send `/mybots` to @BotFather, pick the bot and tap **API Token** to see it again (Section 4).
+
+**Can one bot serve two chatbots?**
+No. A bot answers for one chatbot at a time. Create a separate bot for each chatbot. One Telegram account can create many bots.
+
+## 10. References
+
+- Telegram's bot tutorial, including how to get a token: [https://core.telegram.org/bots/tutorial](https://core.telegram.org/bots/tutorial)
+- BotFather and bot features: [https://core.telegram.org/bots/features#botfather](https://core.telegram.org/bots/features#botfather)
+- Open @BotFather: [https://t.me/BotFather](https://t.me/BotFather)
