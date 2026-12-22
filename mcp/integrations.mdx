@@ -369,6 +369,13 @@ For every integration below, use this pattern:
 
     **Links:** [MCP doc](/mcp/telegram-bot) · [Telegram Bot API](https://core.telegram.org/bots/api)
   </Accordion>
+  <Accordion title="LINE">
+    **What it does:** deploys a chatbot or AI assistant on a LINE Official Account. Its webhook (one URL per agent, set on connect) receives one-to-one messages; pre-chat questions, follow-up nudges and inbox takeover work as they do on WhatsApp. Answers use LINE's free reply token; nudges and team replies are push messages, counted against the account's monthly allowance.
+
+    **Authentication:** the channel secret (verifies the `x-line-signature` on every webhook) and a long-lived channel access token (`Authorization: Bearer`), both from the LINE Developers Console.
+
+    **Links:** [MCP doc](/mcp/line) · [LINE Messaging API](https://developers.line.biz/en/docs/messaging-api/overview/)
+  </Accordion>
   <Accordion title="Transcription">
     **Main operations:** speech-to-text conversion and transcript processing.
 

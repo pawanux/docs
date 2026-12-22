@@ -261,6 +261,7 @@
                   "mcp/slack",
                   "mcp/slack-bot",
                   "mcp/telegram-bot",
+                  "mcp/line",
                   "mcp/gmail",
                   "mcp/outlook",
                   "mcp/zoho-mail",
