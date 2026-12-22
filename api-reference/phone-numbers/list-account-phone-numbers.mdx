@@ -37,14 +37,20 @@ Nothing is saved in UnleashX by this call. Your provider credentials are only us
 
 ## Credentials by provider
 
-| Provider | `provider` value | `creds` fields |
-|----------|------------------|----------------|
-| Twilio | `twilio` | `accountSid`, `authToken` |
-| Plivo | `plivo` | `authId`, `authToken` |
-| Telnyx | `telnyx` | `apiKey`, `accountSid` (and `region` at the top level) |
-| Vobiz | `vobiz` | `authId`, `authToken` (shown as API Key and API Secret in the dashboard) |
-| Smartflo (Tata Tele) | `smartflo` | `email`, `password` of your Tata Smartflo account |
-| Vonage | `vonage` | `apiKey`, `apiSecret`, `applicationId`, `privateKey` (the text of the application private key file) |
+The fields match what the dashboard asks for under **Add Number → Import Number**. Some providers use different names in the dashboard and in the API, shown in the last column.
+
+| Provider | `provider` value | `creds` fields | Shown in the dashboard as |
+|----------|------------------|----------------|---------------------------|
+| Twilio | `twilio` | `accountSid`, `authToken` (`account_sid` and `auth_token` also work) | Account SID, Auth Token |
+| Plivo | `plivo` | `authId`, `authToken` | Auth ID, Auth Token |
+| Vobiz | `vobiz` | `authId`, `authToken` | API Key, API Secret |
+| Vonage | `vonage` | `apiKey`, `apiSecret`, `applicationId`, `privateKey` | API Key, API Secret, Application ID, Application Private Key |
+| Telnyx | `telnyx` | `apiKey`, `accountSid`, plus `region` at the top level | API Key, Account SID, Region |
+| Smartflo (Tata Tele) | `smartflo` | `email`, `password` | Email, Password |
+
+- **Vonage:** `privateKey` is the **text** of your application's private key file (`.key`, `.pem` or `.txt`, up to 16 KB). The dashboard reads the file for you, the API needs its contents as a string.
+- **Telnyx:** `region` is `usWest` (api.telnyx.com) or `euWest` (api.telnyx.eu).
+- **Vobiz:** the dashboard also sends `"flow_type": "import"`. It is optional, numbers are listed from your Vobiz account either way.
 
 ## Success Response
 

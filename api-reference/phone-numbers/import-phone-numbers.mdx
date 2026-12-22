@@ -43,7 +43,7 @@ Twilio, Plivo, Vobiz, Vonage, Telnyx and **Smartflo (Tata Tele)**. These are the
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
 | `provider` | string | Yes | `twilio`, `plivo`, `vobiz`, `vonage`, `telnyx` or `smartflo` |
-| `creds` | object | Yes | Credentials of your provider account. Same fields as in [Credentials by provider](/api-reference/phone-numbers/list-account-phone-numbers#credentials-by-provider) |
+| `creds` | object | Yes | Credentials of your provider account. Same fields as in [Credentials by provider](/api-reference/phone-numbers/list-account-phone-numbers#credentials-by-provider). Vonage also needs `applicationId` and `privateKey` |
 | `phoneNumbers` | array | Yes | One or more numbers to import. Each item needs `phoneNumber` and `labelName` |
 | `phoneNumbers[].phoneNumber` | string | Yes | International format, for example `+919876543210`. The `+` is added if you leave it out |
 | `phoneNumbers[].labelName` | string | Yes | A name for the number, up to 50 characters |
