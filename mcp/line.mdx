@@ -32,7 +32,7 @@ From LINE you need two values, both from the **LINE Developers Console**:
 | **Channel secret** | The channel's **Basic settings** tab | Lets UnleashX check that incoming messages really come from LINE |
 | **Channel access token (long-lived)** | The channel's **Messaging API** tab | Lets UnleashX reply as your account |
 
-UnleashX sets the account's **webhook URL** for you when you connect, so there's nothing to paste into LINE. You only switch webhooks on (Section 8).
+UnleashX sets the account's **webhook URL** for you when you connect, so there's nothing to paste into LINE. You only switch webhooks on (Section 5).
 
 ## 2. What you'll need
 
@@ -89,7 +89,39 @@ LINE asks for links to your **Privacy Policy** and **Terms of Use**. Both are op
 
 The Messaging API page now shows **Enabled**.
 
-## 5. Copy the channel secret
+## 5. Turn on webhooks and turn off LINE's automatic replies
+
+Out of the box, LINE answers messages itself and doesn't pass them on. Change that in LINE Official Account Manager before you connect.
+
+<Steps>
+<Step title="Open Settings > Response settings">
+In [LINE Official Account Manager](https://manager.line.biz/), open your account, click **Settings**, then **Response settings** in the left menu.
+
+![Response settings set up for UnleashX: Chat off, Greeting message off, Webhooks on, Auto-response messages off](/images/mcp/line/07-response-settings.png)
+</Step>
+<Step title="Set the four switches">
+LINE turns **Greeting message** and **Auto-response messages** on and **Webhooks** off by default. Set the switches as in the screenshot above:
+
+| Switch | Set to | Why |
+|---|---|---|
+| **Chat** | Off | Your team replies from the UnleashX **Chat inbox** instead |
+| **Greeting message** | **Off** | Your agent greets new friends itself. Left on, people get two greetings |
+| **Webhooks** | **On** | Sends every message to UnleashX. Without it, your agent never sees anything |
+| **Auto-response messages** | **Off** | Left on, LINE replies "this account isn't set up to reply directly" next to your agent |
+
+Changes save straight away.
+</Step>
+</Steps>
+
+<Info>
+This **Webhooks** switch is the same setting as **Use webhook** on the Messaging API tab of the LINE Developers Console. LINE keeps the two in step, so turn it on in either place.
+</Info>
+
+<Note>
+If LINE won't let you turn **Webhooks** on yet, connect first (Section 8), then come back and turn it on.
+</Note>
+
+## 6. Copy the channel secret
 
 Enabling the Messaging API created a **channel** for your account in the LINE Developers Console. Both values UnleashX needs are there.
 
@@ -109,7 +141,7 @@ On the channel's **Basic settings** tab, scroll to **Channel secret** and copy i
 </Step>
 </Steps>
 
-## 6. Issue and copy the channel access token
+## 7. Issue and copy the channel access token
 
 <Steps>
 <Step title="Open the Messaging API tab">
@@ -133,7 +165,7 @@ Copy the **whole** token. It's much longer than the channel secret.
 If a token is already shown there, you can copy it. **Don't click Reissue** unless the token has leaked: reissuing stops the old token at once, and UnleashX stops replying until you connect again with the new one. The same goes for reissuing the channel secret.
 </Note>
 
-## 7. Connect on UnleashX
+## 8. Connect on UnleashX
 
 <Steps>
 <Step title="Open the Deploy step">
@@ -146,47 +178,16 @@ Find the **LINE** section, which says "Connect a LINE Official Account to reply 
 Click **Connect LINE** (on an AI assistant, **Connect**). This opens the **LINE setup** dialog.
 </Step>
 <Step title="Paste both values">
-Paste the channel secret (Section 5) into **Channel secret**, and the token (Section 6) into **Channel access token (long-lived)**. Click **Connect LINE**.
+Paste the channel secret (Section 6) into **Channel secret**, and the token (Section 7) into **Channel access token (long-lived)**. Click **Connect LINE**.
 
 UnleashX checks both values with LINE and sets the account's webhook URL for you.
 </Step>
 <Step title="Check that it's connected">
 You'll see **LINE connected successfully.** The LINE section now shows the account's name, its `@` ID and a **Connected** badge.
 
-If it also says **Webhooks are off**, do Section 8 next.
+If it also says **Webhooks are off**, turn **Webhooks** on in **Response settings** (Section 5), then refresh the Deploy step.
 </Step>
 </Steps>
-
-## 8. Turn on webhooks and turn off LINE's automatic replies
-
-Out of the box, LINE answers messages itself and doesn't pass them on. Change that in LINE Official Account Manager.
-
-<Steps>
-<Step title="Open Settings > Response settings">
-In [LINE Official Account Manager](https://manager.line.biz/), open your account, click **Settings**, then **Response settings** in the left menu.
-
-![Response settings set up for UnleashX: Chat off, Greeting message off, Webhooks on, Auto-response messages off](/images/mcp/line/07-response-settings.png)
-</Step>
-<Step title="Set the four switches">
-LINE turns **Greeting message** and **Auto-response messages** on and **Webhooks** off by default. Set the switches as in the screenshot above:
-
-| Switch | Set to | Why |
-|---|---|---|
-| **Chat** | Off | Your team replies from the UnleashX **Chat inbox** instead |
-| **Greeting message** | **Off** | Your agent greets new friends itself. Left on, people get two greetings |
-| **Webhooks** | **On** | Sends every message to UnleashX. Without it, your agent never sees anything |
-| **Auto-response messages** | **Off** | Left on, LINE replies "this account isn't set up to reply directly" next to your agent |
-
-Changes save straight away.
-</Step>
-<Step title="Check UnleashX">
-Refresh the Deploy step. The **Webhooks are off** warning under the LINE account disappears.
-</Step>
-</Steps>
-
-<Info>
-This **Webhooks** switch is the same setting as **Use webhook** on the Messaging API tab of the LINE Developers Console. LINE keeps the two in step, so turn it on in either place.
-</Info>
 
 <Tip>
 **Test it straight away.** On the channel's **Messaging API** tab in the LINE Developers Console, scan the **QR code** with the LINE app on your phone and add the account as a friend. Your agent greets you; send a message and it replies within a few seconds.
@@ -270,15 +271,15 @@ See how much you've used in LINE Official Account Manager, under **Activity and 
 | Problem | What it means | How to fix it |
 |---|---|---|
 | No **LINE** section on a chatbot's Deploy step | LINE isn't selected as a channel for this chatbot | Add **LINE** to the chatbot's channels, then return to Deploy |
-| "That doesn't look like a channel secret" | Something other than the channel secret was pasted | Copy it again from the **Basic settings** tab (Section 5) |
-| "That doesn't look like a channel access token" | Only part of the token was copied, or the channel secret was pasted instead | Copy the whole long-lived token again from the **Messaging API** tab (Section 6) |
+| "That doesn't look like a channel secret" | Something other than the channel secret was pasted | Copy it again from the **Basic settings** tab (Section 6) |
+| "That doesn't look like a channel access token" | Only part of the token was copied, or the channel secret was pasted instead | Copy the whole long-lived token again from the **Messaging API** tab (Section 7) |
 | "The channel access token is not valid" | The token was reissued, or mistyped | Copy the current token from the **Messaging API** tab, or issue one, and connect again |
 | "This channel access token cannot use the Messaging API" | The token belongs to a different kind of LINE channel | Use the token from the channel created by **Enable Messaging API** (Section 4) |
 | "The channel secret does not match this channel" | The secret and the token come from different channels | Copy both from the **same** channel in the LINE Developers Console |
 | "Save the agent before connecting LINE" | The agent hasn't been saved yet | Save the agent, then connect LINE |
 | "LINE could not set the channel's webhook URL" | LINE refused the request | Wait a minute and try again. If it keeps failing, contact UnleashX support |
-| **Webhooks are off** under the connected account | LINE isn't sending messages to UnleashX | Turn **Webhooks** on in **Response settings** (Section 8) |
-| Your agent never replies | Webhooks are off, or the person messaged in a group chat | Turn **Webhooks** on (Section 8), and test in a one-to-one chat |
+| **Webhooks are off** under the connected account | LINE isn't sending messages to UnleashX | Turn **Webhooks** on in **Response settings** (Section 5) |
+| Your agent never replies | Webhooks are off, or the person messaged in a group chat | Turn **Webhooks** on (Section 5), and test in a one-to-one chat |
 | People get "this account isn't set up to reply directly" | LINE's **Auto-response messages** are on | Turn **Auto-response messages** off in **Response settings** |
 | People get two greetings | LINE's **Greeting message** is on | Turn **Greeting message** off in **Response settings** |
 | It stopped replying after working before | The token or secret was reissued, or the account was connected to another agent | Connect again with the current values |
