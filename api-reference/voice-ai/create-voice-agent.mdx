@@ -68,9 +68,30 @@ The Create Voice Agent API allows you to create and configure AI voice agents wi
       "enabled": true,
       "message": "Hello, this is a message from Customer Support. Please call us back at your convenience."
     }
-  }
+  },
+  "language_switch_mode": 3,
+  "allow_language_switch_back": true,
+  "default_language_agent_name": "Riya",
+  "default_language_handin_message": "Hello, I'm Riya. I'll now continue this conversation in English from here.",
+  "multi_languages": [
+    {
+      "language": "hindi",
+      "agent_name": "Priya",
+      "transcriber_provider": "sarvam",
+      "transcriber_model": "saaras:v3",
+      "voice_provider": "sarvam",
+      "voice_tts_model": "bulbul:v3",
+      "voice_id": "YOUR_VOICE_ID",
+      "handin_message": "Hello, I'm Priya. I'll now continue this conversation in Hindi from here.",
+      "hangup_message": "Thank you for calling. Goodbye!",
+      "welcome_message": "Namaste! How can I help you today?",
+      "prompt_override": ""
+    }
+  ]
 }
 ```
+
+`multi_languages` and the language switching fields are optional. Leave them out for a single-language agent. See [Multiple Languages](#multiple-languages) for every field.
 
 ## Required Fields
 
@@ -749,7 +770,18 @@ curl -X POST https://api.yourdomain.com/create-agent \
         "enabled": true,
         "message": "Hello, this is Customer Support. Please call us back. Thank you!"
       }
-    }
+    },
+    "multi_languages": [
+      {
+        "language": "hindi",
+        "agent_name": "Priya",
+        "transcriber_provider": "sarvam",
+        "transcriber_model": "saaras:v3",
+        "voice_provider": "sarvam",
+        "voice_tts_model": "bulbul:v3",
+        "voice_id": "YOUR_VOICE_ID"
+      }
+    ]
   }'
 ```
 
