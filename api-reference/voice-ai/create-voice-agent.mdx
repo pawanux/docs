@@ -520,6 +520,15 @@ Use the same **names** you use everywhere else in this API. UnleashX looks them 
 | `welcome_message` | string | First message when a call starts in this language |
 | `prompt_override` | string | Replaces the main prompt for this language. Leave empty to use the main prompt |
 
+Language switching settings, sent at the top level next to `multi_languages`:
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `language_switch_mode` | integer | When the agent may switch language: `1` when the caller asks, `2` when it detects the language itself, `3` both (default) |
+| `allow_language_switch_back` | boolean | Allow the caller to go back to a language used earlier in the call (default `true`) |
+| `default_language_agent_name` | string | Agent name used when a call switches back to the default language |
+| `default_language_handin_message` | string | Hand-in message for the default language |
+
 - `multi_languages` is the **full list** of extra languages. Languages you leave out are removed.
 - Send `[]` to make the agent single-language again. Leave the field out to keep the current languages unchanged.
 - Empty strings are stored as "use the default" for that language.
