@@ -1431,42 +1431,267 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "required": [
-                  "provider",
-                  "creds"
-                ],
-                "properties": {
-                  "provider": {
-                    "type": "string",
-                    "enum": [
-                      "twilio",
-                      "plivo",
-                      "vobiz",
-                      "vonage",
-                      "telnyx",
-                      "smartflo"
-                    ],
-                    "description": "Telephony provider"
-                  },
-                  "creds": {
+                "oneOf": [
+                  {
+                    "title": "Twilio",
                     "type": "object",
-                    "description": "Provider account credentials. Twilio: accountSid, authToken. Plivo: authId, authToken. Vobiz: authId, authToken. Vonage: apiKey, apiSecret, applicationId, privateKey (text of the private key file). Telnyx: apiKey, accountSid. Smartflo: email, password.",
-                    "additionalProperties": true,
-                    "example": {
-                      "email": "you@company.com",
-                      "password": "your-smartflo-password"
+                    "required": [
+                      "provider",
+                      "creds"
+                    ],
+                    "properties": {
+                      "provider": {
+                        "type": "string",
+                        "enum": [
+                          "twilio"
+                        ],
+                        "description": "Telephony provider"
+                      },
+                      "creds": {
+                        "type": "object",
+                        "description": "Credentials of your provider account",
+                        "required": [
+                          "accountSid",
+                          "authToken"
+                        ],
+                        "properties": {
+                          "accountSid": {
+                            "type": "string",
+                            "description": "Account SID (Account SID in the dashboard)",
+                            "example": "ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+                          },
+                          "authToken": {
+                            "type": "string",
+                            "description": "Auth Token"
+                          }
+                        },
+                        "example": {
+                          "accountSid": "ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                          "authToken": "<authToken>"
+                        }
+                      }
                     }
                   },
-                  "region": {
-                    "type": "string",
-                    "enum": [
-                      "usWest",
-                      "euWest"
+                  {
+                    "title": "Plivo",
+                    "type": "object",
+                    "required": [
+                      "provider",
+                      "creds"
                     ],
-                    "description": "Required for Telnyx only"
+                    "properties": {
+                      "provider": {
+                        "type": "string",
+                        "enum": [
+                          "plivo"
+                        ],
+                        "description": "Telephony provider"
+                      },
+                      "creds": {
+                        "type": "object",
+                        "description": "Credentials of your provider account",
+                        "required": [
+                          "authId",
+                          "authToken"
+                        ],
+                        "properties": {
+                          "authId": {
+                            "type": "string",
+                            "description": "Auth ID"
+                          },
+                          "authToken": {
+                            "type": "string",
+                            "description": "Auth Token"
+                          }
+                        },
+                        "example": {
+                          "authId": "<authId>",
+                          "authToken": "<authToken>"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "title": "Vobiz",
+                    "type": "object",
+                    "required": [
+                      "provider",
+                      "creds"
+                    ],
+                    "properties": {
+                      "provider": {
+                        "type": "string",
+                        "enum": [
+                          "vobiz"
+                        ],
+                        "description": "Telephony provider"
+                      },
+                      "creds": {
+                        "type": "object",
+                        "description": "Credentials of your provider account",
+                        "required": [
+                          "authId",
+                          "authToken"
+                        ],
+                        "properties": {
+                          "authId": {
+                            "type": "string",
+                            "description": "Shown as API Key in the dashboard"
+                          },
+                          "authToken": {
+                            "type": "string",
+                            "description": "Shown as API Secret in the dashboard"
+                          }
+                        },
+                        "example": {
+                          "authId": "<authId>",
+                          "authToken": "<authToken>"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "title": "Vonage",
+                    "type": "object",
+                    "required": [
+                      "provider",
+                      "creds"
+                    ],
+                    "properties": {
+                      "provider": {
+                        "type": "string",
+                        "enum": [
+                          "vonage"
+                        ],
+                        "description": "Telephony provider"
+                      },
+                      "creds": {
+                        "type": "object",
+                        "description": "Credentials of your provider account",
+                        "required": [
+                          "apiKey",
+                          "apiSecret",
+                          "applicationId",
+                          "privateKey"
+                        ],
+                        "properties": {
+                          "apiKey": {
+                            "type": "string",
+                            "description": "API Key"
+                          },
+                          "apiSecret": {
+                            "type": "string",
+                            "description": "API Secret"
+                          },
+                          "applicationId": {
+                            "type": "string",
+                            "description": "Application ID",
+                            "example": "aaaaaaaa-bbbb-cccc-dddd-0123456789ab"
+                          },
+                          "privateKey": {
+                            "type": "string",
+                            "description": "Text of the application private key file (.key, .pem or .txt, up to 16 KB)"
+                          }
+                        },
+                        "example": {
+                          "apiKey": "<apiKey>",
+                          "apiSecret": "<apiSecret>",
+                          "applicationId": "aaaaaaaa-bbbb-cccc-dddd-0123456789ab",
+                          "privateKey": "<privateKey>"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "title": "Telnyx",
+                    "type": "object",
+                    "required": [
+                      "provider",
+                      "creds",
+                      "region"
+                    ],
+                    "properties": {
+                      "provider": {
+                        "type": "string",
+                        "enum": [
+                          "telnyx"
+                        ],
+                        "description": "Telephony provider"
+                      },
+                      "creds": {
+                        "type": "object",
+                        "description": "Credentials of your provider account",
+                        "required": [
+                          "apiKey",
+                          "accountSid"
+                        ],
+                        "properties": {
+                          "apiKey": {
+                            "type": "string",
+                            "description": "API Key"
+                          },
+                          "accountSid": {
+                            "type": "string",
+                            "description": "Account SID",
+                            "example": "aaaaaaaa-bbbb-cccc-dddd-0123456789ab"
+                          }
+                        },
+                        "example": {
+                          "apiKey": "<apiKey>",
+                          "accountSid": "aaaaaaaa-bbbb-cccc-dddd-0123456789ab"
+                        }
+                      },
+                      "region": {
+                        "type": "string",
+                        "enum": [
+                          "usWest",
+                          "euWest"
+                        ],
+                        "description": "usWest = api.telnyx.com, euWest = api.telnyx.eu"
+                      }
+                    }
+                  },
+                  {
+                    "title": "Smartflo (Tata Tele)",
+                    "type": "object",
+                    "required": [
+                      "provider",
+                      "creds"
+                    ],
+                    "properties": {
+                      "provider": {
+                        "type": "string",
+                        "enum": [
+                          "smartflo"
+                        ],
+                        "description": "Telephony provider"
+                      },
+                      "creds": {
+                        "type": "object",
+                        "description": "Credentials of your provider account",
+                        "required": [
+                          "email",
+                          "password"
+                        ],
+                        "properties": {
+                          "email": {
+                            "type": "string",
+                            "description": "Email of your Tata Smartflo account",
+                            "example": "you@company.com"
+                          },
+                          "password": {
+                            "type": "string",
+                            "description": "Password of your Tata Smartflo account"
+                          }
+                        },
+                        "example": {
+                          "email": "you@company.com",
+                          "password": "<password>"
+                        }
+                      }
+                    }
                   }
-                }
+                ]
               }
             }
           }
@@ -1555,65 +1780,411 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "required": [
-                  "provider",
-                  "creds",
-                  "phoneNumbers"
-                ],
-                "properties": {
-                  "provider": {
-                    "type": "string",
-                    "enum": [
-                      "twilio",
-                      "plivo",
-                      "vobiz",
-                      "vonage",
-                      "telnyx",
-                      "smartflo"
-                    ],
-                    "description": "Telephony provider"
-                  },
-                  "creds": {
+                "oneOf": [
+                  {
+                    "title": "Twilio",
                     "type": "object",
-                    "description": "Provider account credentials. Twilio: accountSid, authToken. Plivo: authId, authToken. Vobiz: authId, authToken. Vonage: apiKey, apiSecret, applicationId, privateKey (text of the private key file). Telnyx: apiKey, accountSid. Smartflo: email, password.",
-                    "additionalProperties": true,
-                    "example": {
-                      "email": "you@company.com",
-                      "password": "your-smartflo-password"
+                    "required": [
+                      "provider",
+                      "creds",
+                      "phoneNumbers"
+                    ],
+                    "properties": {
+                      "provider": {
+                        "type": "string",
+                        "enum": [
+                          "twilio"
+                        ],
+                        "description": "Telephony provider"
+                      },
+                      "creds": {
+                        "type": "object",
+                        "description": "Credentials of your provider account",
+                        "required": [
+                          "accountSid",
+                          "authToken"
+                        ],
+                        "properties": {
+                          "accountSid": {
+                            "type": "string",
+                            "description": "Account SID (Account SID in the dashboard)",
+                            "example": "ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+                          },
+                          "authToken": {
+                            "type": "string",
+                            "description": "Auth Token"
+                          }
+                        },
+                        "example": {
+                          "accountSid": "ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                          "authToken": "<authToken>"
+                        }
+                      },
+                      "phoneNumbers": {
+                        "type": "array",
+                        "minItems": 1,
+                        "description": "Numbers to import",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "phoneNumber",
+                            "labelName"
+                          ],
+                          "properties": {
+                            "phoneNumber": {
+                              "type": "string",
+                              "example": "+919876543210"
+                            },
+                            "labelName": {
+                              "type": "string",
+                              "maxLength": 50,
+                              "example": "Support Line"
+                            }
+                          }
+                        }
+                      }
                     }
                   },
-                  "region": {
-                    "type": "string",
-                    "enum": [
-                      "usWest",
-                      "euWest"
+                  {
+                    "title": "Plivo",
+                    "type": "object",
+                    "required": [
+                      "provider",
+                      "creds",
+                      "phoneNumbers"
                     ],
-                    "description": "Required for Telnyx only"
-                  },
-                  "phoneNumbers": {
-                    "type": "array",
-                    "minItems": 1,
-                    "items": {
-                      "type": "object",
-                      "required": [
-                        "phoneNumber",
-                        "labelName"
-                      ],
-                      "properties": {
-                        "phoneNumber": {
-                          "type": "string",
-                          "example": "+919876543210"
+                    "properties": {
+                      "provider": {
+                        "type": "string",
+                        "enum": [
+                          "plivo"
+                        ],
+                        "description": "Telephony provider"
+                      },
+                      "creds": {
+                        "type": "object",
+                        "description": "Credentials of your provider account",
+                        "required": [
+                          "authId",
+                          "authToken"
+                        ],
+                        "properties": {
+                          "authId": {
+                            "type": "string",
+                            "description": "Auth ID"
+                          },
+                          "authToken": {
+                            "type": "string",
+                            "description": "Auth Token"
+                          }
                         },
-                        "labelName": {
-                          "type": "string",
-                          "maxLength": 50,
-                          "example": "Support Line"
+                        "example": {
+                          "authId": "<authId>",
+                          "authToken": "<authToken>"
+                        }
+                      },
+                      "phoneNumbers": {
+                        "type": "array",
+                        "minItems": 1,
+                        "description": "Numbers to import",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "phoneNumber",
+                            "labelName"
+                          ],
+                          "properties": {
+                            "phoneNumber": {
+                              "type": "string",
+                              "example": "+919876543210"
+                            },
+                            "labelName": {
+                              "type": "string",
+                              "maxLength": 50,
+                              "example": "Support Line"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "title": "Vobiz",
+                    "type": "object",
+                    "required": [
+                      "provider",
+                      "creds",
+                      "phoneNumbers"
+                    ],
+                    "properties": {
+                      "provider": {
+                        "type": "string",
+                        "enum": [
+                          "vobiz"
+                        ],
+                        "description": "Telephony provider"
+                      },
+                      "creds": {
+                        "type": "object",
+                        "description": "Credentials of your provider account",
+                        "required": [
+                          "authId",
+                          "authToken"
+                        ],
+                        "properties": {
+                          "authId": {
+                            "type": "string",
+                            "description": "Shown as API Key in the dashboard"
+                          },
+                          "authToken": {
+                            "type": "string",
+                            "description": "Shown as API Secret in the dashboard"
+                          }
+                        },
+                        "example": {
+                          "authId": "<authId>",
+                          "authToken": "<authToken>"
+                        }
+                      },
+                      "phoneNumbers": {
+                        "type": "array",
+                        "minItems": 1,
+                        "description": "Numbers to import",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "phoneNumber",
+                            "labelName"
+                          ],
+                          "properties": {
+                            "phoneNumber": {
+                              "type": "string",
+                              "example": "+919876543210"
+                            },
+                            "labelName": {
+                              "type": "string",
+                              "maxLength": 50,
+                              "example": "Support Line"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "title": "Vonage",
+                    "type": "object",
+                    "required": [
+                      "provider",
+                      "creds",
+                      "phoneNumbers"
+                    ],
+                    "properties": {
+                      "provider": {
+                        "type": "string",
+                        "enum": [
+                          "vonage"
+                        ],
+                        "description": "Telephony provider"
+                      },
+                      "creds": {
+                        "type": "object",
+                        "description": "Credentials of your provider account",
+                        "required": [
+                          "apiKey",
+                          "apiSecret",
+                          "applicationId",
+                          "privateKey"
+                        ],
+                        "properties": {
+                          "apiKey": {
+                            "type": "string",
+                            "description": "API Key"
+                          },
+                          "apiSecret": {
+                            "type": "string",
+                            "description": "API Secret"
+                          },
+                          "applicationId": {
+                            "type": "string",
+                            "description": "Application ID",
+                            "example": "aaaaaaaa-bbbb-cccc-dddd-0123456789ab"
+                          },
+                          "privateKey": {
+                            "type": "string",
+                            "description": "Text of the application private key file (.key, .pem or .txt, up to 16 KB)"
+                          }
+                        },
+                        "example": {
+                          "apiKey": "<apiKey>",
+                          "apiSecret": "<apiSecret>",
+                          "applicationId": "aaaaaaaa-bbbb-cccc-dddd-0123456789ab",
+                          "privateKey": "<privateKey>"
+                        }
+                      },
+                      "phoneNumbers": {
+                        "type": "array",
+                        "minItems": 1,
+                        "description": "Numbers to import",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "phoneNumber",
+                            "labelName"
+                          ],
+                          "properties": {
+                            "phoneNumber": {
+                              "type": "string",
+                              "example": "+919876543210"
+                            },
+                            "labelName": {
+                              "type": "string",
+                              "maxLength": 50,
+                              "example": "Support Line"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "title": "Telnyx",
+                    "type": "object",
+                    "required": [
+                      "provider",
+                      "creds",
+                      "region",
+                      "phoneNumbers"
+                    ],
+                    "properties": {
+                      "provider": {
+                        "type": "string",
+                        "enum": [
+                          "telnyx"
+                        ],
+                        "description": "Telephony provider"
+                      },
+                      "creds": {
+                        "type": "object",
+                        "description": "Credentials of your provider account",
+                        "required": [
+                          "apiKey",
+                          "accountSid"
+                        ],
+                        "properties": {
+                          "apiKey": {
+                            "type": "string",
+                            "description": "API Key"
+                          },
+                          "accountSid": {
+                            "type": "string",
+                            "description": "Account SID",
+                            "example": "aaaaaaaa-bbbb-cccc-dddd-0123456789ab"
+                          }
+                        },
+                        "example": {
+                          "apiKey": "<apiKey>",
+                          "accountSid": "aaaaaaaa-bbbb-cccc-dddd-0123456789ab"
+                        }
+                      },
+                      "region": {
+                        "type": "string",
+                        "enum": [
+                          "usWest",
+                          "euWest"
+                        ],
+                        "description": "usWest = api.telnyx.com, euWest = api.telnyx.eu"
+                      },
+                      "phoneNumbers": {
+                        "type": "array",
+                        "minItems": 1,
+                        "description": "Numbers to import",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "phoneNumber",
+                            "labelName"
+                          ],
+                          "properties": {
+                            "phoneNumber": {
+                              "type": "string",
+                              "example": "+919876543210"
+                            },
+                            "labelName": {
+                              "type": "string",
+                              "maxLength": 50,
+                              "example": "Support Line"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "title": "Smartflo (Tata Tele)",
+                    "type": "object",
+                    "required": [
+                      "provider",
+                      "creds",
+                      "phoneNumbers"
+                    ],
+                    "properties": {
+                      "provider": {
+                        "type": "string",
+                        "enum": [
+                          "smartflo"
+                        ],
+                        "description": "Telephony provider"
+                      },
+                      "creds": {
+                        "type": "object",
+                        "description": "Credentials of your provider account",
+                        "required": [
+                          "email",
+                          "password"
+                        ],
+                        "properties": {
+                          "email": {
+                            "type": "string",
+                            "description": "Email of your Tata Smartflo account",
+                            "example": "you@company.com"
+                          },
+                          "password": {
+                            "type": "string",
+                            "description": "Password of your Tata Smartflo account"
+                          }
+                        },
+                        "example": {
+                          "email": "you@company.com",
+                          "password": "<password>"
+                        }
+                      },
+                      "phoneNumbers": {
+                        "type": "array",
+                        "minItems": 1,
+                        "description": "Numbers to import",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "phoneNumber",
+                            "labelName"
+                          ],
+                          "properties": {
+                            "phoneNumber": {
+                              "type": "string",
+                              "example": "+919876543210"
+                            },
+                            "labelName": {
+                              "type": "string",
+                              "maxLength": 50,
+                              "example": "Support Line"
+                            }
+                          }
                         }
                       }
                     }
                   }
-                }
+                ]
               }
             }
           }
