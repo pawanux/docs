@@ -468,6 +468,8 @@ Configuration for voicemail detection and handling:
 | `enabled` | boolean | Enable voicemail detection | false |
 | `message` | string | Message to leave if voicemail detected | None |
 
+Voicemail detection also recognises automated phone menus (**IVR**), so the agent does not talk to a recording. A call that ends at an IVR gets its own `ivr` call status in call logs.
+
 **Example:**
 ```json
 {
@@ -475,6 +477,67 @@ Configuration for voicemail detection and handling:
   "message": "Hello, this is Customer Support calling. Please call us back at 1-800-123-4567. Thank you!"
 }
 ```
+
+## Multiple Languages
+
+A single voice agent can speak several languages. The language set in `speech_to_text.language`, together with the `voice`, `prompt` and `greeting` you send, is the agent's **default language**. Add the other languages in `multi_languages`. Calls start in the default language, and the caller can switch to any other language during the call.
+
+```json
+{
+  "agent_id": 123,
+  "multi_languages": [
+    {
+      "language_id": 2,
+      "agent_name": "Priya",
+      "transcriber_provider": 3,
+      "transcriber_model": 12,
+      "voice_provider": 4,
+      "voice_tts_model": "bulbul:v3",
+      "voice_id": "anushka",
+      "handin_message": "Hello, I'm Priya. I'll now continue this conversation in Hindi from here.",
+      "hangup_message": "Thank you for calling. Goodbye!",
+      "welcome_message": "Namaste! How can I help you today?",
+      "prompt_override": ""
+    }
+  ]
+}
+```
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `language_id` | integer | Required. Id of the language. An entry for the agent's default language is ignored |
+| `agent_name` | string | Name the agent uses in this language |
+| `transcriber_provider`, `transcriber_model` | integer | Speech-to-text provider and model ids for this language |
+| `voice_provider`, `voice_tts_model`, `voice_id`, `voice_settings` | integer / string / object | Voice for this language |
+| `handin_message` | string | What the agent says when a call switches into this language. `{agent_name}` and `{language}` are filled in |
+| `hangup_message` | string | Closing message in this language |
+| `welcome_message` | string | First message when a call starts in this language |
+| `prompt_override` | string | Replaces the main prompt for this language. Leave empty to use the main prompt |
+
+- `multi_languages` is the **full list** of extra languages. Languages you leave out are removed.
+- Send `[]` to make the agent single-language again. Leave the field out to keep the current languages unchanged.
+- Empty strings are stored as "use the default" for that language.
+- Read an agent's current languages, with their ids, from [Get Agent By ID](/api-reference/voice-ai/get-agent-by-id).
+
+See [Multilingual voice agents](/multilingual-voice-agents/supported-languages) for the supported languages and prompt tips.
+
+## More Settings
+
+These optional top-level fields are also accepted. They follow the same names as the agent builder.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `call_recording` | boolean | Record calls |
+| `recording_disclosure_enabled` | boolean | Play a recording disclosure at the start of the call |
+| `recording_disclosure_text` | string | Custom disclosure text, up to 120 characters |
+| `max_call_duration` | number | Longest call allowed, in minutes (default 15) |
+| `call_transfer` | boolean | Allow the agent to transfer the call |
+| `call_transfer_number` | string | Number to transfer to |
+| `call_transfer_message` | string | What the agent says before transferring |
+| `transfer_webhook` | string | Webhook called on transfer. Send an empty value to reset it |
+| `temperature` | number | LLM temperature |
+| `background_denoising` | boolean | Reduce background noise |
+| `calling_hours`, `calling_start_time` | string | Window in which calls may be placed |
 
 ## Response
 

@@ -73,7 +73,9 @@
               {
                 "group": "Phone Numbers",
                 "pages": [
-                  "api-reference/phone-numbers/list-phone-numbers"
+                  "api-reference/phone-numbers/list-phone-numbers",
+                  "api-reference/phone-numbers/list-account-phone-numbers",
+                  "api-reference/phone-numbers/import-phone-numbers"
                 ]
               },
               {
@@ -214,7 +216,8 @@
           {
             "group": "Chatbots",
             "pages": [
-              "api-reference/chatbots"
+              "api-reference/chatbots",
+              "api-reference/chatbots/create-chatbot"
             ]
           }
         ]
@@ -418,6 +421,7 @@
               "faqs/vonage-integration",
               "faqs/telnyx-integration",
               "faqs/vobiz-integration",
+              "faqs/smartflo-integration",
               "faqs/campaigns",
               "faqs/chatbots",
               "faqs/agent-evaluation",

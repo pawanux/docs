@@ -1,0 +1,60 @@
+---
+title: "Import Smartflo (Tata Tele) Numbers into UnleashX"
+description: "Connect your Tata Smartflo account and import your phone numbers into UnleashX."
+---
+
+# Import Smartflo (Tata Tele) Numbers into UnleashX
+
+Smartflo by Tata Tele is a cloud telephony platform. Connect your own Smartflo account to UnleashX, and import the numbers you already use so you can assign them to your AI agents.
+
+<Note>
+Smartflo is **import only** for now. You can import your Smartflo numbers and attach them to agents, but UnleashX does not yet place or receive calls over Smartflo.
+</Note>
+
+---
+
+## What you need
+
+- A Tata Smartflo account with at least one phone number
+- The **email** and **password** you use to sign in to Smartflo
+
+No API keys or other settings are needed.
+
+---
+
+## Import your Smartflo numbers
+
+<Steps>
+  <Step title="Open Phone Numbers">
+    In UnleashX, go to **Voice AI** and open the **Phone Numbers** tab.
+  </Step>
+  <Step title="Add Number">
+    Click **Add Number** and choose **Import Number**.
+  </Step>
+  <Step title="Select Smartflo">
+    Pick **Smartflo** from the providers and click **Continue**. Smartflo only appears under **Import Number**. It is not available under **Buy Number**.
+  </Step>
+  <Step title="Enter your account details">
+    Enter your Smartflo **email** and **password**, then click **Verify & Proceed**. The password is hidden as you type.
+  </Step>
+  <Step title="Choose numbers and import">
+    UnleashX lists the numbers in your Smartflo account. Select the ones you want and click **Import**. They now appear in your phone numbers list.
+  </Step>
+</Steps>
+
+---
+
+## Import with the API
+
+Prefer to automate it? Use [List Provider Account Numbers](/api-reference/phone-numbers/list-account-phone-numbers) and then [Import Phone Numbers](/api-reference/phone-numbers/import-phone-numbers) with `"provider": "smartflo"`.
+
+---
+
+## Troubleshooting
+
+| Message | What to do |
+|---------|------------|
+| **Invalid Smartflo credentials. Please check your email and password and try again** | Check the email and password by signing in to Smartflo directly, then try again |
+| **Phone number not found in Smartflo account** | The number isn't in the account you connected. Check you used the right Smartflo account |
+| **Phone number already exists in the system** | That number is already imported in this workspace |
+| **Smartflo rate limit exceeded** | Smartflo is limiting requests. Wait a few minutes and try again |
