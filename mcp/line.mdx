@@ -1,0 +1,316 @@
+---
+title: "LINE"
+icon: "line"
+description: "Deploy your UnleashX chatbot or AI assistant on LINE, so it answers everyone who messages your LINE Official Account."
+tags: [mcp, line, chatbot, deployment, integration]
+---
+
+# LINE
+
+> **In one line:** Turn on the Messaging API for your LINE Official Account, paste its channel secret and channel access token into UnleashX, switch on webhooks, and your agent answers everyone who messages the account.
+
+| | |
+|---|---|
+| **Category** | Deployment channel |
+| **Authentication** | Channel secret + channel access token (long-lived) |
+| **Setup time** | ~10 minutes |
+| **Difficulty** | Easy |
+| **Best for** | Businesses whose customers are on LINE and want an agent that answers them around the clock |
+
+## 1. Overview
+
+LINE connects a **LINE Official Account** (your business account on LINE) to a chatbot or AI assistant in UnleashX. When someone messages the account, your agent answers in the same chat, the way it does on WhatsApp:
+
+- It asks your agent's **pre-chat questions** (name, mobile number and so on) as ordinary messages.
+- It sends your **follow-up nudges** when the person goes quiet.
+- Your team can **take over** the conversation from the chat inbox and reply themselves.
+
+From LINE you need two values, both from the **LINE Developers Console**:
+
+| Value | Where it is | What it's for |
+|---|---|---|
+| **Channel secret** | The channel's **Basic settings** tab | Lets UnleashX check that incoming messages really come from LINE |
+| **Channel access token (long-lived)** | The channel's **Messaging API** tab | Lets UnleashX reply as your account |
+
+UnleashX sets the account's **webhook URL** for you when you connect, so there's nothing to paste into LINE. You only switch webhooks on (Section 8).
+
+## 2. What you'll need
+
+- A **LINE account** to sign in to LINE's business tools.
+- A **LINE Official Account**. Section 3 shows how to create one if you don't have one yet.
+- In UnleashX, either:
+  - a **chatbot** with **LINE** selected as one of its channels, or
+  - an **AI assistant**: its Deploy step always shows LINE.
+
+<Warning>
+If a chatbot's Deploy step has no **LINE** section, LINE isn't selected as a channel for it. Go back to the chatbot's basic details, add **LINE** to its channels, then return to Deploy.
+</Warning>
+
+## 3. Create a LINE Official Account
+
+Skip this section if you already have a LINE Official Account.
+
+<Steps>
+<Step title="Open LINE Official Account Manager">
+Go to [https://manager.line.biz/](https://manager.line.biz/) and sign in with your LINE account, or with a LINE Business ID.
+</Step>
+<Step title="Create the account">
+Click **Create a LINE Official Account** and fill in the form: the account name, your business's country, industry and so on. The **free plan** is enough to get started.
+</Step>
+</Steps>
+
+<Tip>
+The **account name** and **profile picture** are what your customers see in LINE. You can change both later in LINE Official Account Manager, without reconnecting UnleashX.
+</Tip>
+
+## 4. Enable the Messaging API
+
+The Messaging API is what lets UnleashX receive and answer the account's messages.
+
+<Steps>
+<Step title="Open Settings > Messaging API">
+In [LINE Official Account Manager](https://manager.line.biz/), open your account. Click **Settings** at the top right, then **Messaging API** in the left menu. The status shows **Disabled**. Click **Enable Messaging API**.
+
+![LINE Official Account Manager, Settings > Messaging API: Status Disabled and the Enable Messaging API button](/images/mcp/line/01-enable-messaging-api.png)
+</Step>
+<Step title="Choose a provider">
+LINE asks you to **select a provider**: the company or person who operates the account. Choose **New provider** and type a name, for example your company's name. If you've made a provider before, you can pick it instead.
+
+Click **Agree** to accept the Messaging API terms.
+
+![The Select provider dialog: New provider, with a provider name typed in, and the Agree button](/images/mcp/line/02-select-provider.png)
+</Step>
+<Step title="Skip or fill in the privacy policy and terms">
+LINE asks for links to your **Privacy Policy** and **Terms of Use**. Both are optional: leave them empty or paste your own links, then click **OK**.
+
+![The Privacy Policy and Terms of Use dialog, with both links marked optional](/images/mcp/line/03-privacy-terms.png)
+</Step>
+</Steps>
+
+The Messaging API page now shows **Enabled**.
+
+## 5. Copy the channel secret
+
+Enabling the Messaging API created a **channel** for your account in the LINE Developers Console. Both values UnleashX needs are there.
+
+<Steps>
+<Step title="Open the LINE Developers Console">
+Go to [https://developers.line.biz/console/](https://developers.line.biz/console/) and sign in with the **same LINE account**. You'll see the provider you chose in Section 4.
+
+![LINE Developers Console: the Providers list with the new provider](/images/mcp/line/04-providers.png)
+</Step>
+<Step title="Open your channel">
+Click the provider. Its **Channels** tab shows a card with your Official Account's name, marked **Messaging API**. Click it.
+
+![The provider's Channels tab, with a Messaging API channel card named after the Official Account](/images/mcp/line/05-provider-channels.png)
+</Step>
+<Step title="Copy the channel secret">
+On the channel's **Basic settings** tab, scroll to **Channel secret** and copy it. It's 32 characters of numbers and the letters a to f.
+</Step>
+</Steps>
+
+## 6. Issue and copy the channel access token
+
+<Steps>
+<Step title="Open the Messaging API tab">
+On the same channel, open the **Messaging API** tab and scroll to the bottom, to **Channel access token**.
+</Step>
+<Step title="Issue the long-lived token">
+Under **Channel access token (long-lived)**, click **Issue**. A long string of letters, numbers and symbols appears.
+
+![The Channel access token section of the Messaging API tab, with the Issue button under Channel access token (long-lived)](/images/mcp/line/06-issue-access-token.png)
+</Step>
+<Step title="Copy the token">
+Copy the **whole** token. It's much longer than the channel secret.
+</Step>
+</Steps>
+
+<Warning>
+**Treat both values like passwords.** Anyone who has the access token can send messages as your account. Paste them only into UnleashX, and don't share them in chats, emails or screenshots.
+</Warning>
+
+<Note>
+If a token is already shown there, you can copy it. **Don't click Reissue** unless the token has leaked: reissuing stops the old token at once, and UnleashX stops replying until you connect again with the new one. The same goes for reissuing the channel secret.
+</Note>
+
+## 7. Connect on UnleashX
+
+<Steps>
+<Step title="Open the Deploy step">
+Open your chatbot or AI assistant in UnleashX and go to the **Deploy** step.
+</Step>
+<Step title="Expand LINE">
+Find the **LINE** section, which says "Connect a LINE Official Account to reply to the people who message it". It shows **Setup required** until it's connected.
+</Step>
+<Step title="Open the LINE setup dialog">
+Click **Connect LINE** (on an AI assistant, **Connect**). This opens the **LINE setup** dialog.
+</Step>
+<Step title="Paste both values">
+Paste the channel secret (Section 5) into **Channel secret**, and the token (Section 6) into **Channel access token (long-lived)**. Click **Connect LINE**.
+
+UnleashX checks both values with LINE and sets the account's webhook URL for you.
+</Step>
+<Step title="Check that it's connected">
+You'll see **LINE connected successfully.** The LINE section now shows the account's name, its `@` ID and a **Connected** badge.
+
+If it also says **Webhooks are off**, do Section 8 next.
+</Step>
+</Steps>
+
+## 8. Turn on webhooks and turn off LINE's automatic replies
+
+Out of the box, LINE answers messages itself and doesn't pass them on. Change that in LINE Official Account Manager.
+
+<Steps>
+<Step title="Open Settings > Response settings">
+In [LINE Official Account Manager](https://manager.line.biz/), open your account, click **Settings**, then **Response settings** in the left menu.
+
+![Response settings set up for UnleashX: Chat off, Greeting message off, Webhooks on, Auto-response messages off](/images/mcp/line/07-response-settings.png)
+</Step>
+<Step title="Set the four switches">
+LINE turns **Greeting message** and **Auto-response messages** on and **Webhooks** off by default. Set the switches as in the screenshot above:
+
+| Switch | Set to | Why |
+|---|---|---|
+| **Chat** | Off | Your team replies from the UnleashX **Chat inbox** instead |
+| **Greeting message** | **Off** | Your agent greets new friends itself. Left on, people get two greetings |
+| **Webhooks** | **On** | Sends every message to UnleashX. Without it, your agent never sees anything |
+| **Auto-response messages** | **Off** | Left on, LINE replies "this account isn't set up to reply directly" next to your agent |
+
+Changes save straight away.
+</Step>
+<Step title="Check UnleashX">
+Refresh the Deploy step. The **Webhooks are off** warning under the LINE account disappears.
+</Step>
+</Steps>
+
+<Info>
+This **Webhooks** switch is the same setting as **Use webhook** on the Messaging API tab of the LINE Developers Console. LINE keeps the two in step, so turn it on in either place.
+</Info>
+
+<Tip>
+**Test it straight away.** On the channel's **Messaging API** tab in the LINE Developers Console, scan the **QR code** with the LINE app on your phone and add the account as a friend. Your agent greets you; send a message and it replies within a few seconds.
+</Tip>
+
+## 9. How people reach your agent on LINE
+
+People chat with your agent by **adding your LINE Official Account as a friend**. Share it wherever your customers are: your website, social profiles, emails and receipts.
+
+- **Link:** the `@` ID shown in the LINE section on the Deploy step is a link to add the account. You can share it as-is:
+
+  ```
+  https://line.me/R/ti/p/@<your account's ID>
+  ```
+
+- **QR code:** shown on the channel's **Messaging API** tab in the LINE Developers Console, and under **Gain friends** in LINE Official Account Manager.
+
+When someone adds the account, your agent greets them, or asks its first pre-chat question.
+
+<Note>
+**Your agent can't message someone first.** A person has to add the account as a friend before your agent can talk to them. Follow-up nudges only go to people who have already chatted with it, and not to anyone who blocked the account.
+</Note>
+
+### What the agent understands
+
+| People send | What happens |
+|---|---|
+| Text messages | Answered by your agent |
+| Photos | Passed to your agent |
+| Voice messages and audio files | Passed to your agent |
+| Files: PDF, DOCX, TXT, CSV, XLSX, PPTX | Passed to your agent |
+| Stickers, videos, locations | The agent replies that this type of message isn't supported and asks them to type instead |
+
+Files can be up to **16 MB**. Larger files get a reply saying the file is too large.
+
+The agent only answers **one-to-one chats**. If someone adds the account to a group chat, it stays silent there.
+
+### Conversations, nudges and takeover
+
+- **One conversation per person per day.** Messages from the same person within 24 hours continue the same conversation. After 24 hours of silence, their next message starts a new one.
+- **Pre-chat questions** are asked as normal messages. People answer by typing, or type **skip** for optional questions.
+- **Follow-up nudges** are sent as LINE messages. A **voice call** nudge calls the mobile number the person gave in pre-chat. If they didn't give one, the call is skipped.
+- **Team takeover** works from the **Chat inbox**: open the LINE conversation, take it over, and your replies go out from the account.
+
+### Your LINE message allowance
+
+LINE counts some messages against your account's **monthly message allowance**, which depends on your LINE plan and country:
+
+| Message | Counts against the allowance? |
+|---|---|
+| Your agent's answer to someone's message | **No**: LINE treats it as a free reply |
+| Follow-up nudges | Yes |
+| Replies from your team after a takeover | Yes |
+| An answer the agent takes more than about a minute to send | Yes |
+
+See how much you've used in LINE Official Account Manager, under **Activity and billing**. If the allowance runs out, LINE stops sending nudges and team replies until next month or until you upgrade your plan; free replies keep working.
+
+## 10. Permissions & data access
+
+**UnleashX CAN:**
+- Receive the messages people send to your LINE Official Account in one-to-one chats.
+- Reply to those people, including follow-up nudges and replies from your team.
+- Download the photos, files and voice messages people send, so your agent can read them.
+- Read the account's name, `@` ID and profile picture, to show them on the Deploy step.
+
+**UnleashX CANNOT:**
+- Read your personal LINE chats. The Official Account is separate from your own LINE account.
+- Message anyone who hasn't added the account as a friend.
+- Read or reply in group chats.
+
+**To disconnect:** On the Deploy step, open **LINE** and click **Disconnect**. UnleashX stops answering the account's messages and deletes the channel secret and token it stored. The Official Account itself stays on LINE. To stop LINE sending messages to UnleashX altogether, also turn **Webhooks** off in **Response settings**.
+
+<Note>
+**One LINE account, one agent.** An agent has one LINE Official Account at a time, and an account answers for one agent:
+- Connecting a different account replaces the agent's current one.
+- Connecting the same account to another agent moves it there.
+</Note>
+
+## 11. Troubleshooting
+
+| Problem | What it means | How to fix it |
+|---|---|---|
+| No **LINE** section on a chatbot's Deploy step | LINE isn't selected as a channel for this chatbot | Add **LINE** to the chatbot's channels, then return to Deploy |
+| "That doesn't look like a channel secret" | Something other than the channel secret was pasted | Copy it again from the **Basic settings** tab (Section 5) |
+| "That doesn't look like a channel access token" | Only part of the token was copied, or the channel secret was pasted instead | Copy the whole long-lived token again from the **Messaging API** tab (Section 6) |
+| "The channel access token is not valid" | The token was reissued, or mistyped | Copy the current token from the **Messaging API** tab, or issue one, and connect again |
+| "This channel access token cannot use the Messaging API" | The token belongs to a different kind of LINE channel | Use the token from the channel created by **Enable Messaging API** (Section 4) |
+| "The channel secret does not match this channel" | The secret and the token come from different channels | Copy both from the **same** channel in the LINE Developers Console |
+| "Save the agent before connecting LINE" | The agent hasn't been saved yet | Save the agent, then connect LINE |
+| "LINE could not set the channel's webhook URL" | LINE refused the request | Wait a minute and try again. If it keeps failing, contact UnleashX support |
+| **Webhooks are off** under the connected account | LINE isn't sending messages to UnleashX | Turn **Webhooks** on in **Response settings** (Section 8) |
+| Your agent never replies | Webhooks are off, or the person messaged in a group chat | Turn **Webhooks** on (Section 8), and test in a one-to-one chat |
+| People get "this account isn't set up to reply directly" | LINE's **Auto-response messages** are on | Turn **Auto-response messages** off in **Response settings** |
+| People get two greetings | LINE's **Greeting message** is on | Turn **Greeting message** off in **Response settings** |
+| It stopped replying after working before | The token or secret was reissued, or the account was connected to another agent | Connect again with the current values |
+| "That type of message isn't supported" | They sent a sticker, video or location | Ask them to type their message, or send a photo or a supported file |
+| Nudges or team replies stopped arriving | The monthly message allowance ran out, or the person blocked the account | Check **Activity and billing** in LINE Official Account Manager |
+
+For general connector issues, see [/mcp/integrations](/mcp/integrations).
+
+## 12. Frequently asked questions
+
+**Is it free?**
+Creating a LINE Official Account and enabling the Messaging API is free. Your agent's replies to people's messages are free too. Nudges and replies from your team count against the monthly message allowance of your LINE plan (Section 9).
+
+**Do I need a verified or premium account?**
+No. Any LINE Official Account works, including an unverified one on the free plan.
+
+**Do I have to paste a webhook URL into LINE?**
+No. UnleashX sets the webhook URL for you when you connect. You only switch **Webhooks** on.
+
+**Can I change the account's name and picture?**
+Yes, in LINE Official Account Manager under **Settings > Account settings**. Changes show up in LINE without reconnecting UnleashX.
+
+**Is my token stored safely?**
+The channel secret and token are stored on UnleashX's servers and are never shown again in the app. When you disconnect, they are deleted. If you think the token has leaked, **Reissue** it on the Messaging API tab and connect again with the new one.
+
+**Can one LINE account serve two agents?**
+No. A LINE Official Account has a single webhook, so it answers for one agent at a time. Create a separate Official Account for each agent.
+
+## 13. References
+
+- LINE Official Account Manager: [https://manager.line.biz/](https://manager.line.biz/)
+- LINE Developers Console: [https://developers.line.biz/console/](https://developers.line.biz/console/)
+- Getting started with the Messaging API: [https://developers.line.biz/en/docs/messaging-api/getting-started/](https://developers.line.biz/en/docs/messaging-api/getting-started/)
+- Channel access tokens: [https://developers.line.biz/en/docs/basics/channel-access-token/](https://developers.line.biz/en/docs/basics/channel-access-token/)
+- Receiving messages (webhooks): [https://developers.line.biz/en/docs/messaging-api/receiving-messages/](https://developers.line.biz/en/docs/messaging-api/receiving-messages/)
