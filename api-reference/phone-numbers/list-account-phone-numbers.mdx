@@ -3,7 +3,7 @@ title: List Provider Account Numbers
 openapi: "api-reference/openapi.json POST /list-account-phone-numbers"
 ---
 
-Look up the phone numbers that already exist in your own telephony provider account (Twilio, Exotel, Plivo, Telnyx, Vobiz, Smartflo and others) before you import them into UnleashX. Use it as the first step of the import flow, then pass the numbers you want to [Import Phone Numbers](/api-reference/phone-numbers/import-phone-numbers).
+Look up the phone numbers that already exist in your own telephony provider account (Twilio, Plivo, Vobiz, Vonage, Telnyx or Smartflo) before you import them into UnleashX. Use it as the first step of the import flow, then pass the numbers you want to [Import Phone Numbers](/api-reference/phone-numbers/import-phone-numbers).
 
 Nothing is saved in UnleashX by this call. Your provider credentials are only used to read the account.
 
@@ -31,7 +31,7 @@ Nothing is saved in UnleashX by this call. Your provider credentials are only us
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `provider` | string | Yes | `twilio`, `exotel`, `plivo`, `telnyx`, `vobiz`, `smartflo`, `vonage` or `ozonetel` |
+| `provider` | string | Yes | `twilio`, `plivo`, `vobiz`, `vonage`, `telnyx` or `smartflo` |
 | `creds` | object | Yes | Credentials of your provider account. The fields depend on the provider, see [Credentials by provider](#credentials-by-provider) |
 | `region` | string | Telnyx only | `usWest` or `euWest` |
 
@@ -40,16 +40,11 @@ Nothing is saved in UnleashX by this call. Your provider credentials are only us
 | Provider | `provider` value | `creds` fields |
 |----------|------------------|----------------|
 | Twilio | `twilio` | `accountSid`, `authToken` |
-| Exotel | `exotel` | `accountSid`, `apiKey`, `apiToken`, `appId`, `subdomain` |
 | Plivo | `plivo` | `authId`, `authToken` |
 | Telnyx | `telnyx` | `apiKey`, `accountSid` (and `region` at the top level) |
-| Vobiz | `vobiz` | `authId`, `authToken` |
+| Vobiz | `vobiz` | `authId`, `authToken` (shown as API Key and API Secret in the dashboard) |
 | Smartflo (Tata Tele) | `smartflo` | `email`, `password` of your Tata Smartflo account |
-| Vonage | `vonage` | `apiKey`, `apiSecret` |
-
-<Note>
-Vonage numbers need your application's private key file, so import them from the dashboard (**Voice AI → Phone Numbers → Add Number → Import**) rather than the API.
-</Note>
+| Vonage | `vonage` | `apiKey`, `apiSecret`, `applicationId`, `privateKey` (the text of the application private key file) |
 
 ## Success Response
 

@@ -1441,17 +1441,17 @@
                     "type": "string",
                     "enum": [
                       "twilio",
-                      "exotel",
                       "plivo",
-                      "telnyx",
                       "vobiz",
+                      "vonage",
+                      "telnyx",
                       "smartflo"
                     ],
                     "description": "Telephony provider"
                   },
                   "creds": {
                     "type": "object",
-                    "description": "Provider account credentials. Twilio: accountSid, authToken. Exotel: accountSid, apiKey, apiToken, appId, subdomain. Plivo: authId, authToken. Telnyx: apiKey, accountSid. Vobiz: authId, authToken. Smartflo: email, password.",
+                    "description": "Provider account credentials. Twilio: accountSid, authToken. Plivo: authId, authToken. Vobiz: authId, authToken. Vonage: apiKey, apiSecret, applicationId, privateKey (text of the private key file). Telnyx: apiKey, accountSid. Smartflo: email, password.",
                     "additionalProperties": true,
                     "example": {
                       "email": "you@company.com",
@@ -1566,17 +1566,17 @@
                     "type": "string",
                     "enum": [
                       "twilio",
-                      "exotel",
                       "plivo",
-                      "telnyx",
                       "vobiz",
+                      "vonage",
+                      "telnyx",
                       "smartflo"
                     ],
                     "description": "Telephony provider"
                   },
                   "creds": {
                     "type": "object",
-                    "description": "Provider account credentials. Twilio: accountSid, authToken. Exotel: accountSid, apiKey, apiToken, appId, subdomain. Plivo: authId, authToken. Telnyx: apiKey, accountSid. Vobiz: authId, authToken. Smartflo: email, password.",
+                    "description": "Provider account credentials. Twilio: accountSid, authToken. Plivo: authId, authToken. Vobiz: authId, authToken. Vonage: apiKey, apiSecret, applicationId, privateKey (text of the private key file). Telnyx: apiKey, accountSid. Smartflo: email, password.",
                     "additionalProperties": true,
                     "example": {
                       "email": "you@company.com",
