@@ -1,0 +1,239 @@
+---
+title: "Viber"
+icon: "viber"
+description: "Deploy your UnleashX chatbot or AI assistant on Viber, so it answers everyone who messages your Viber bot, and send Viber messages from automations."
+tags: [mcp, viber, chatbot, deployment, integration]
+---
+
+# Viber
+
+> **In one line:** Paste your Viber bot's auth token into UnleashX, and your agent answers everyone who messages the bot. UnleashX sets the bot's webhook for you.
+
+| | |
+|---|---|
+| **Category** | Deployment channel and automation actions |
+| **Authentication** | Viber bot auth token |
+| **Setup time** | ~5 minutes once you have a bot |
+| **Difficulty** | Easy |
+| **Best for** | Businesses whose customers are on Viber and want an agent that answers them around the clock |
+
+## 1. Overview
+
+Viber connects a **Viber bot** (your business's chat account on Viber) to a chatbot or AI assistant in UnleashX. When someone messages the bot, your agent answers in the same chat, the way it does on WhatsApp:
+
+- It asks your agent's **pre-chat questions** (name, mobile number and so on) as ordinary messages.
+- It sends your **follow-up nudges** when the person goes quiet.
+- Your team can **take over** the conversation from the chat inbox and reply themselves.
+
+You need one value from Viber: the bot's **auth token**. UnleashX checks it with Viber and points the bot's **webhook** at UnleashX for you, so there's nothing to paste into Viber.
+
+The same connection also gives you **Viber actions in automations**, such as sending a message or a picture (Section 7).
+
+![How Viber works with UnleashX: your customer messages your Viber bot, the bot sends each message to UnleashX through its webhook, and your agent answers](/images/mcp/viber/01-how-it-works.png)
+
+## 2. What you'll need
+
+- A **Viber bot** and its **auth token**. Section 3 explains how to get one.
+- In UnleashX, either:
+  - a **chatbot** with **Viber** selected as one of its channels, or
+  - an **AI assistant**: its Deploy step always shows Viber.
+
+<Warning>
+If a chatbot's Deploy step has no **Viber** section, Viber isn't selected as a channel for it. Go back to the chatbot's **Behaviour** step, add **Viber** to its channels, then return to Deploy.
+</Warning>
+
+## 3. Get a Viber bot and its auth token
+
+<Note>
+**Viber bots are approved by Viber.** Since 5 February 2024, you can't create a new bot on your own. You apply to Viber, either directly or through one of Viber's partners, and Viber issues the bot's auth token once it approves the bot.
+</Note>
+
+<Tabs>
+<Tab title="I already have a Viber bot">
+If your bot was created before February 2024, or Viber or a partner has already set one up for you, the token is in the Viber app. (Viber's old web admin panel, partners.viber.com, has closed.)
+
+- **You're an admin of the bot:** on the phone whose Viber account administers the bot, open **Viber** and tap **More > Settings > Bots**. Tap the bot, then **Edit Info**, and copy the token from **Your app key**. Only the bot's admins see **Bots** in Settings.
+- **Bot set up by a Viber partner:** ask the partner for the bot's auth token.
+</Tab>
+<Tab title="I need a new Viber bot">
+<Steps>
+<Step title="Apply for a bot">
+On Viber's business site, open [Automation & Calls](https://forbusiness.viber.com/en/automation-and-calls/) and click **Talk to us** to apply, or contact one of the [Viber partners](https://forbusiness.viber.com/en/messaging-partners/), who apply on your behalf.
+</Step>
+<Step title="Agree to Viber's terms">
+Viber reviews the application. Once it's approved, you sign Viber's contract and its chatbot commercial terms.
+</Step>
+<Step title="Receive the auth token">
+Viber, or your partner, gives you the bot's **auth token**.
+</Step>
+</Steps>
+</Tab>
+</Tabs>
+
+<Warning>
+**Treat the auth token like a password.** Anyone who has it can send messages as your bot. Paste it only into UnleashX, and don't share it in chats, emails or screenshots.
+</Warning>
+
+## 4. Connect on UnleashX
+
+<Steps>
+<Step title="Open the Deploy step">
+Open your chatbot or AI assistant in UnleashX and go to the **Deploy** step.
+</Step>
+<Step title="Expand Viber">
+Find the **Viber** section, which says "Connect a Viber bot to reply to the people who message it". It shows **Setup required** until it's connected.
+
+![The Viber section on the Deploy step, marked Setup required, with the Connect Viber button](/images/mcp/viber/02-deploy-setup-required.png)
+</Step>
+<Step title="Open the Viber setup dialog">
+Click **Connect Viber** (on an AI assistant, **Connect**). This opens the **Viber setup** dialog.
+</Step>
+<Step title="Paste the auth token">
+Paste the bot's auth token into **Auth token** and click **Connect Viber**.
+
+UnleashX checks the token with Viber and sets the bot's webhook to UnleashX.
+
+![The Viber setup dialog, with the Auth token field and the Connect Viber button](/images/mcp/viber/03-viber-setup-dialog.png)
+</Step>
+<Step title="Check that it's connected">
+You'll see **Viber connected successfully.** The Viber section now shows the bot's name, its link and a **Connected** badge.
+
+![The Viber section once connected: the bot's name, its link, the Connected badge and Disconnect](/images/mcp/viber/04-deploy-connected.png)
+</Step>
+</Steps>
+
+<Tip>
+**Test it straight away.** Click the bot's link under its name on the Deploy step on a phone with Viber installed, or search for the bot in Viber. Send it a message and your agent replies within a few seconds.
+</Tip>
+
+## 5. How people reach your agent on Viber
+
+People chat with your agent by **messaging your Viber bot**. Share it wherever your customers are: your website, social profiles, emails and receipts.
+
+- **Link:** the link shown under the bot's name on the Deploy step opens a chat with the bot:
+
+  ```
+  viber://pa?chatURI=<your bot's URI>
+  ```
+
+- **Search:** people can find the bot by its name in Viber's search.
+
+When someone **subscribes** to the bot, your agent greets them, or asks its first pre-chat question. When someone writes to it, your agent answers.
+
+<Note>
+**Your agent can't message someone first.** A person has to message the bot, or subscribe to it, before your agent can talk to them. Writing to the bot subscribes them. Follow-up nudges only go to people who are still subscribed.
+</Note>
+
+### What the agent understands
+
+| People send | What happens |
+|---|---|
+| Text messages | Answered by your agent |
+| Links | Passed to your agent as text |
+| Photos (with or without a caption) | Passed to your agent |
+| Files: PDF, DOCX, TXT, CSV, XLSX, PPTX | Passed to your agent |
+| Stickers, videos, locations, contacts | The agent replies that this type of message isn't supported and asks them to type instead |
+
+Files can be up to **16 MB**. Larger files get a reply saying the file is too large.
+
+### Conversations, nudges and takeover
+
+- **One conversation per person per day.** Messages from the same person within 24 hours continue the same conversation. After 24 hours of silence, their next message starts a new one.
+- **Pre-chat questions** are asked as normal messages. People answer by typing, or type **skip** for optional questions.
+- **Follow-up nudges** are sent as Viber messages. A **voice call** nudge calls the mobile number the person gave in pre-chat. If they didn't give one, the call is skipped.
+- **Team takeover** works from the **Chat inbox**: open the Viber conversation, take it over, and your replies go out from the bot.
+
+### What Viber charges
+
+Viber bills the bot's owner directly, not through UnleashX:
+
+| Charge | What it covers |
+|---|---|
+| **Monthly bot fee** | Viber's maintenance fee per bot, about €100 a month, or what you agree with Viber or your partner |
+| **Replies within a session** | Free: messages sent within 24 hours of the person's last message |
+| **Messages the bot starts** | Billed per message by Viber, at a rate set by the person's country: for example a nudge or team reply sent more than 24 hours after their last message |
+
+Check Viber's current rates with Viber or your partner.
+
+## 6. Permissions & data access
+
+**UnleashX CAN:**
+- Receive the messages people send to your Viber bot.
+- Reply to those people, including follow-up nudges and replies from your team.
+- Download the photos and files people send, so your agent can read them.
+- Read the bot's name, link and icon, to show them on the Deploy step.
+- Set and remove the bot's webhook.
+
+**UnleashX CANNOT:**
+- Read your personal Viber chats. The bot is separate from your own Viber account.
+- Message anyone who hasn't messaged or subscribed to the bot.
+- See a list of the bot's subscribers.
+
+**To disconnect:** On the Deploy step, open **Viber** and click **Disconnect**. UnleashX removes the bot's webhook, stops answering its messages and deletes the auth token it stored. The bot itself stays on Viber.
+
+<Note>
+**One Viber bot, one agent.** An agent has one Viber bot at a time, and a bot answers for one agent:
+- Connecting a different bot replaces the agent's current one.
+- Connecting the same bot to another agent moves it there.
+</Note>
+
+## 7. Viber in automations
+
+Connect the same auth token under **Integrations > Viber** to use these actions in automations. Each one picks the connected Viber bot as its account.
+
+| Action | What it does |
+|---|---|
+| **Get Account Info** | Returns the bot's ID, name, link, icon, category, country and subscriber count |
+| **Send Message** | Sends text to one subscribed user. Text over 7,000 characters is split into up to 5 messages |
+| **Send Picture** | Sends a picture from an HTTPS link (JPEG, PNG or GIF), with an optional caption of up to 768 characters |
+| **Send Link** | Sends a link, which Viber shows with a preview |
+| **Broadcast Message** | Sends the same text to up to 300 subscribed users at once |
+| **Get User Details** | Returns a user's name, avatar, country, language and device. Viber allows this twice per user every 12 hours |
+| **Get Online Status** | Returns whether up to 100 users are online, and when they were last online |
+
+Every sending action takes an optional **Sender Name** (up to 28 characters), shown as the sender in Viber. It defaults to the bot's name.
+
+<Note>
+**Users are identified by their Viber user ID**, which looks like `01234567890A=`. You get it from the conversation in the **Chat inbox**, or from an earlier step of the automation. Viber has no way to list a bot's subscribers, so there is no dropdown of users.
+</Note>
+
+## 8. Troubleshooting
+
+| Problem | What it means | How to fix it |
+|---|---|---|
+| No **Viber** section on a chatbot's Deploy step | Viber isn't selected as a channel for this chatbot | Add **Viber** to the chatbot's channels, then return to Deploy |
+| "That doesn't look like a Viber auth token" | Only part of the token was copied, or something else was pasted | Copy the whole auth token again |
+| "That auth token is not valid" | The token was mistyped, or the bot no longer exists | Copy the current token from **More > Settings > Bots > Edit Info** in the Viber app, or ask your partner, and connect again |
+| "Viber could not set the bot's webhook" | Viber refused the webhook | Wait a minute and try again. If it keeps failing, contact UnleashX support |
+| "Save the agent before connecting Viber" | The agent hasn't been saved yet | Save the agent, then connect Viber |
+| Your agent never replies | The bot was connected to another agent or service since, which moved its webhook | Connect the bot again on this agent |
+| It stopped replying after working before | The bot's webhook was changed elsewhere, or Viber suspended the bot | Connect again. If it still fails, check the bot's status with Viber or your partner |
+| "That type of message isn't supported" | They sent a sticker, video, location or contact | Ask them to type their message, or send a photo or a supported file |
+| An automation fails with "the user is not subscribed to the bot" | The person never messaged the bot, or unsubscribed | They need to message the bot again before it can write to them |
+| An automation fails with Viber's rate limit | Too many requests in a short time | Wait and run it again, or send fewer messages at once |
+
+For general connector issues, see [/mcp/integrations](/mcp/integrations).
+
+## 9. Frequently asked questions
+
+**Is it free?**
+UnleashX doesn't charge for the Viber connection, but Viber charges the bot's owner a monthly fee per bot and bills messages the bot starts (Section 5).
+
+**Can I create a Viber bot myself?**
+Not since February 2024. Apply to Viber directly or through one of its partners (Section 3). Bots created before then keep working.
+
+**Do I have to paste a webhook URL into Viber?**
+No. UnleashX sets the webhook for you when you connect, and removes it when you disconnect.
+
+**Is my token stored safely?**
+The auth token is stored on UnleashX's servers and is never shown again in the app. When you disconnect, it is deleted.
+
+**Can one Viber bot serve two agents?**
+No. A Viber bot has a single webhook, so it answers for one agent at a time. Use a separate bot for each agent.
+
+## 10. References
+
+- Viber chatbots for business (Automation & Calls): [https://forbusiness.viber.com/en/automation-and-calls/](https://forbusiness.viber.com/en/automation-and-calls/)
+- Viber messaging partners: [https://forbusiness.viber.com/en/messaging-partners/](https://forbusiness.viber.com/en/messaging-partners/)
+- Viber bot commercial model: [https://help.viber.com/hc/articles/15247629658525](https://help.viber.com/hc/articles/15247629658525)
+- Viber REST Bot API: [https://developers.viber.com/docs/api/rest-bot-api/](https://developers.viber.com/docs/api/rest-bot-api/)
