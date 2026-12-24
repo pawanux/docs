@@ -1,6 +1,14 @@
 ---
 title: Overview
-description: Build and manage chat agents and conversations
+description: Create and manage chatbots with the API
 ---
 
-Chatbot APIs are coming soon.
+Chatbots are created and updated with the same agent endpoint as voice agents. Set `agent_type` to `2` to get a chatbot.
+
+| What you want to do | Endpoint |
+|---------------------|----------|
+| Create or update a chatbot | [Create or Update Chatbot](/api-reference/chatbots/create-chatbot) |
+| Read a chatbot's full configuration | [Get Agent By ID](/api-reference/voice-ai/get-agent-by-id) |
+| Publish, unpublish or delete a chatbot | Send `status` to [Create or Update Chatbot](/api-reference/chatbots/create-chatbot#status) |
+
+For a walkthrough of the chatbot product itself, including human handoff, see the [Chatbots guide](/faqs/chatbots).

@@ -46,9 +46,25 @@ The Update Voice Agent API uses the same request/response shape as Create Voice 
   "configurations": {
     "confidence_threshold": 0.8,
     "do_not_call_detection": true
-  }
+  },
+  "language_switch_mode": 3,
+  "allow_language_switch_back": true,
+  "multi_languages": [
+    {
+      "language": "hindi",
+      "agent_name": "Priya",
+      "transcriber_provider": "sarvam",
+      "transcriber_model": "saaras:v3",
+      "voice_provider": "sarvam",
+      "voice_tts_model": "bulbul:v3",
+      "voice_id": "YOUR_VOICE_ID",
+      "handin_message": "Hello, I'm Priya. I'll now continue this conversation in Hindi from here."
+    }
+  ]
 }
 ```
+
+`multi_languages` is the **full list** of extra languages: ones you leave out are removed, `[]` makes the agent single-language, and leaving the field out changes nothing. Every field is explained in [Multiple Languages](/api-reference/voice-ai/create-voice-agent#multiple-languages).
 
 ## Required Fields
 
@@ -63,6 +79,7 @@ All other fields follow the same definitions as the Create Voice Agent API — i
 | Field | Type | Description |
 |-------|------|-------------|
 | `status` | number | `1` = Active/Published, `2` = Deleted, `3` = Draft/Unpublished. See [Status](#status) below. |
+| `multi_languages` | array | Full list of extra languages for a multilingual agent. `[]` makes the agent single-language, leaving it out changes nothing. Entries use names such as `"language": "hindi"`, see [Multiple Languages](/api-reference/voice-ai/create-voice-agent#multiple-languages). |
 
 ## Status
 

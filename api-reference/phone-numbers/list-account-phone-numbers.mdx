@@ -1,0 +1,111 @@
+---
+title: List Provider Account Numbers
+openapi: "api-reference/openapi.json POST /list-account-phone-numbers"
+---
+
+Look up the phone numbers that already exist in your own telephony provider account (Twilio, Plivo, Vobiz, Vonage, Telnyx or Smartflo) before you import them into UnleashX. Use it as the first step of the import flow, then pass the numbers you want to [Import Phone Numbers](/api-reference/phone-numbers/import-phone-numbers).
+
+Nothing is saved in UnleashX by this call. Your provider credentials are only used to read the account.
+
+## API Endpoint
+
+**POST** `/api/v1/global/list-account-phone-numbers`
+
+**Base URL:** `https://www.tryunleashx.com`
+
+**Content-Type:** `application/json`
+
+**Authentication:** Required (Token header: `token` or `api_access_token`)
+
+## Request Body
+
+```json
+{
+  "provider": "smartflo",
+  "creds": {
+    "email": "you@company.com",
+    "password": "your-smartflo-password"
+  }
+}
+```
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `provider` | string | Yes | `twilio`, `plivo`, `vobiz`, `vonage`, `telnyx` or `smartflo` |
+| `creds` | object | Yes | Credentials of your provider account. The fields depend on the provider, see [Credentials by provider](#credentials-by-provider) |
+| `region` | string | Telnyx only | `usWest` or `euWest` |
+
+## Credentials by provider
+
+The fields match what the dashboard asks for under **Add Number → Import Number**. Some providers use different names in the dashboard and in the API, shown in the last column.
+
+| Provider | `provider` value | `creds` fields | Shown in the dashboard as |
+|----------|------------------|----------------|---------------------------|
+| Twilio | `twilio` | `accountSid`, `authToken` (`account_sid` and `auth_token` also work) | Account SID, Auth Token |
+| Plivo | `plivo` | `authId`, `authToken` | Auth ID, Auth Token |
+| Vobiz | `vobiz` | `authId`, `authToken` | API Key, API Secret |
+| Vonage | `vonage` | `apiKey`, `apiSecret`, `applicationId`, `privateKey` | API Key, API Secret, Application ID, Application Private Key |
+| Telnyx | `telnyx` | `apiKey`, `accountSid`, plus `region` at the top level | API Key, Account SID, Region |
+| Smartflo (Tata Tele) | `smartflo` | `email`, `password` | Email, Password |
+
+- **Vonage:** `privateKey` is the **text** of your application's private key file (`.key`, `.pem` or `.txt`, up to 16 KB). The dashboard reads the file for you, the API needs its contents as a string.
+- **Telnyx:** `region` is `usWest` (api.telnyx.com) or `euWest` (api.telnyx.eu).
+- **Vobiz:** the dashboard also sends `"flow_type": "import"`. It is optional, numbers are listed from your Vobiz account either way.
+
+## Success Response
+
+**Status Code:** `200 OK`
+
+```json
+{
+  "message": "Provider phone numbers fetched successfully",
+  "data": {
+    "provider": "smartflo",
+    "phoneNumbers": [
+      {
+        "phone_number": "+919876543210",
+        "label_name": "Support Line",
+        "sid": "1234",
+        "capabilities": { "voice": true },
+        "provider_data": {}
+      }
+    ],
+    "total": 1
+  }
+}
+```
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `phone_number` | string | The number in international format. Pass it as `phoneNumber` when you import |
+| `label_name` | string | Name of the number in your provider account. Use it as the `labelName` when you import, or choose your own |
+| `sid` | string | The number's id at the provider |
+| `capabilities` | object | What the number supports, for example `voice` |
+| `provider_data` | object | Raw details returned by the provider |
+| `total` | integer | Number of numbers found |
+
+## Error Responses
+
+| Message | Cause |
+|---------|-------|
+| `Unsupported provider. Supported providers are: ...` | `provider` is not one of the supported values |
+| `Smartflo requires email and password of your Tata Smartflo account` | A credential field is missing. The message names the fields that provider needs |
+| `Invalid Smartflo credentials. Please check your email and password and try again` | Smartflo rejected the email or password |
+| `Smartflo rate limit exceeded...` | Smartflo is throttling requests. Wait a little and try again |
+| `Region is required for Telnyx provider` | `region` was not sent for Telnyx |
+
+## cURL Example
+
+```bash
+curl -X POST "https://www.tryunleashx.com/api/v1/global/list-account-phone-numbers" \
+  -H "token: YOUR_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "provider": "smartflo",
+    "creds": { "email": "you@company.com", "password": "your-smartflo-password" }
+  }'
+```
+
+<Warning>
+Send provider credentials only from your server, never from a browser or mobile app, and don't write them to logs.
+</Warning>

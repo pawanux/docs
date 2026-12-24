@@ -68,9 +68,30 @@ The Create Voice Agent API allows you to create and configure AI voice agents wi
       "enabled": true,
       "message": "Hello, this is a message from Customer Support. Please call us back at your convenience."
     }
-  }
+  },
+  "language_switch_mode": 3,
+  "allow_language_switch_back": true,
+  "default_language_agent_name": "Riya",
+  "default_language_handin_message": "Hello, I'm Riya. I'll now continue this conversation in English from here.",
+  "multi_languages": [
+    {
+      "language": "hindi",
+      "agent_name": "Priya",
+      "transcriber_provider": "sarvam",
+      "transcriber_model": "saaras:v3",
+      "voice_provider": "sarvam",
+      "voice_tts_model": "bulbul:v3",
+      "voice_id": "YOUR_VOICE_ID",
+      "handin_message": "Hello, I'm Priya. I'll now continue this conversation in Hindi from here.",
+      "hangup_message": "Thank you for calling. Goodbye!",
+      "welcome_message": "Namaste! How can I help you today?",
+      "prompt_override": ""
+    }
+  ]
 }
 ```
+
+`multi_languages` and the language switching fields are optional. Leave them out for a single-language agent. See [Multiple Languages](#multiple-languages) for every field.
 
 ## Required Fields
 
@@ -468,6 +489,8 @@ Configuration for voicemail detection and handling:
 | `enabled` | boolean | Enable voicemail detection | false |
 | `message` | string | Message to leave if voicemail detected | None |
 
+Voicemail detection also recognises automated phone menus (**IVR**), so the agent does not talk to a recording. A call that ends at an IVR gets its own `ivr` call status in call logs.
+
 **Example:**
 ```json
 {
@@ -475,6 +498,115 @@ Configuration for voicemail detection and handling:
   "message": "Hello, this is Customer Support calling. Please call us back at 1-800-123-4567. Thank you!"
 }
 ```
+
+## Multiple Languages
+
+A single voice agent can speak several languages. The language set in `speech_to_text.language`, together with the `voice`, `prompt` and `greeting` you send, is the agent's **default language**. Add the other languages in `multi_languages`. Calls start in the default language, and the caller can switch to any other language during the call.
+
+Use the same **names** you use everywhere else in this API. UnleashX looks them up for you, so you don't need any ids.
+
+```json
+{
+  "agent_id": 123,
+  "multi_languages": [
+    {
+      "language": "hindi",
+      "agent_name": "Priya",
+      "transcriber_provider": "sarvam",
+      "transcriber_model": "saaras:v3",
+      "voice_provider": "sarvam",
+      "voice_tts_model": "bulbul:v3",
+      "voice_id": "YOUR_VOICE_ID",
+      "handin_message": "Hello, I'm Priya. I'll now continue this conversation in Hindi from here.",
+      "hangup_message": "Thank you for calling. Goodbye!",
+      "welcome_message": "Namaste! How can I help you today?",
+      "prompt_override": ""
+    }
+  ]
+}
+```
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `language` | string | Required (or `language_id`). Language name, from the [language list](#languages-you-can-add). An entry for the agent's default language is ignored |
+| `agent_name` | string | Name the agent uses in this language |
+| `transcriber_provider` | string | Speech-to-text provider, from [Speech-to-text options](#speech-to-text-options) |
+| `transcriber_model` | string | Speech-to-text model of that provider |
+| `voice_provider` | string | Voice provider, from [Voice options](#voice-options) |
+| `voice_tts_model` | string | Voice model of that provider |
+| `voice_id` | string | Voice id from [List Voices](/api-reference/voice-ai/list-voices) |
+| `voice_settings` | object | Same as `voice.settings` above |
+| `handin_message` | string | What the agent says when a call switches into this language. `{agent_name}` and `{language}` are filled in |
+| `hangup_message` | string | Closing message in this language |
+| `welcome_message` | string | First message when a call starts in this language |
+| `prompt_override` | string | Replaces the main prompt for this language. Leave empty to use the main prompt |
+
+Language switching settings, sent at the top level next to `multi_languages`:
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `language_switch_mode` | integer | When the agent may switch language: `1` when the caller asks, `2` when it detects the language itself, `3` both (default) |
+| `allow_language_switch_back` | boolean | Allow the caller to go back to a language used earlier in the call (default `true`) |
+| `default_language_agent_name` | string | Agent name used when a call switches back to the default language |
+| `default_language_handin_message` | string | Hand-in message for the default language |
+
+- `multi_languages` is the **full list** of extra languages. Languages you leave out are removed.
+- Send `[]` to make the agent single-language again. Leave the field out to keep the current languages unchanged.
+- Empty strings are stored as "use the default" for that language.
+- An unknown name is rejected with a message that names it, for example `Invalid speech to text model: saaras (multi_languages[0])`.
+- Numeric ids are still accepted in place of names (`language_id`, `transcriber_provider`, `transcriber_model`, `voice_provider`). Read an agent's current languages from [Get Agent By ID](/api-reference/voice-ai/get-agent-by-id), which returns them as ids.
+
+See [Multilingual voice agents](/multilingual-voice-agents/supported-languages) for prompt tips.
+
+### Languages you can add
+
+Use any value from the language list in [Speech-to-Text Configuration](#speech-to-text-configuration), for example `hindi`, `english`, `marathi`, `tamil`, `gujarati`, `bengali`, `telugu`, `kannada`, `malayalam`, `punjabi`, `spanish`, `french`.
+
+### Speech-to-text options
+
+| `transcriber_provider` | `transcriber_model` values |
+|------------------------|----------------------------|
+| `deepgram` | `nova-2`, `nova-2-general`, `nova-2-meeting`, `nova-2-phonecall`, `nova-2-finance`, `nova-2-conversationalai`, `nova-2-video`, `nova-2-medical`, `nova-2-drivethru`, `nova-2-automotive`, `nova-2-legal`, `nova-2-government`, `nova-2-enterprise`, `nova-3` |
+| `gladia` | `gladia` |
+| `sarvam` | `sarvam`, `saaras:v3` |
+| `elevenLabs` | `scribe_v2_realtime` |
+| `cartesia` | `ink-whisper` |
+| `soniox` | `stt-rt-v5`, `stt-rt-v4` |
+| `azure` | `azure` |
+
+### Voice options
+
+| `voice_provider` | `voice_tts_model` values |
+|------------------|--------------------------|
+| `elevenlabs` | `eleven_turbo_v2_5`, `eleven_multilingual_v2`, `eleven_flash_v2_5`, `eleven_monolingual_v1` |
+| `openai` | `tts-1`, `tts-1-hd` |
+| `sarvam` | `bulbul:v3` |
+| `cartesia` | `sonic-3` |
+| `polly` | `generative`, `neural`, `longform`, `standard` |
+| `smallest` | `lightning-v3.1`, `lightning-v2`, `pulse` |
+| `soniox` | `tts-rt-v1` |
+| `azure` | `azure` |
+| `deepgram` | see [Voice Models](#voice-models) |
+
+The language model (`llm`) stays the same for every language.
+
+## More Settings
+
+These optional top-level fields are also accepted. They follow the same names as the agent builder.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `call_recording` | boolean | Record calls |
+| `recording_disclosure_enabled` | boolean | Play a recording disclosure at the start of the call |
+| `recording_disclosure_text` | string | Custom disclosure text, up to 120 characters |
+| `max_call_duration` | number | Longest call allowed, in minutes (default 15) |
+| `call_transfer` | boolean | Allow the agent to transfer the call |
+| `call_transfer_number` | string | Number to transfer to |
+| `call_transfer_message` | string | What the agent says before transferring |
+| `transfer_webhook` | string | Webhook called on transfer. Send an empty value to reset it |
+| `temperature` | number | LLM temperature |
+| `background_denoising` | boolean | Reduce background noise |
+| `calling_hours`, `calling_start_time` | string | Window in which calls may be placed |
 
 ## Response
 
@@ -638,7 +770,18 @@ curl -X POST https://api.yourdomain.com/create-agent \
         "enabled": true,
         "message": "Hello, this is Customer Support. Please call us back. Thank you!"
       }
-    }
+    },
+    "multi_languages": [
+      {
+        "language": "hindi",
+        "agent_name": "Priya",
+        "transcriber_provider": "sarvam",
+        "transcriber_model": "saaras:v3",
+        "voice_provider": "sarvam",
+        "voice_tts_model": "bulbul:v3",
+        "voice_id": "YOUR_VOICE_ID"
+      }
+    ]
   }'
 ```
 
