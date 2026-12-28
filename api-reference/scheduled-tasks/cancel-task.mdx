@@ -1,0 +1,24 @@
+---
+title: Cancel Scheduled Task
+openapi: "api-reference/openapi.json POST /scheduled-tasks/cancel"
+---
+
+Cancel a task that is still `SCHEDULED`. Fails if the task has already started.
+
+## Endpoint
+
+**POST** `/scheduled-tasks/cancel`
+
+**Authentication:** API token in the `token` header.
+
+## Body Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `task_id` | string | Yes | Scheduled task ID |
+
+## Response
+
+```json
+{ "success": true, "task_id": "string", "status": "CANCELLED" }
+```

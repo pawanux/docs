@@ -200,6 +200,19 @@
         ]
       },
       {
+        "tab": "Scheduled Tasks",
+        "groups": [
+          {
+            "group": "Scheduled Tasks",
+            "pages": [
+              "api-reference/scheduled-tasks",
+              "api-reference/scheduled-tasks/list-tasks",
+              "api-reference/scheduled-tasks/cancel-task"
+            ]
+          }
+        ]
+      },
+      {
         "tab": "Workflows",
         "groups": [
           {
