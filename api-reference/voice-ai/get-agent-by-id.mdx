@@ -81,8 +81,30 @@ The response mirrors what the agent builder UI uses to render an agent — it is
       "transcript_status": 1,
       "skills": [],
       "nudges": [],
-      "trigger": "workflow"
+      "trigger": "workflow",
+      "language_switch_mode": 3,
+      "allow_language_switch_back": 1,
+      "default_language_agent_name": "Riya",
+      "default_language_handin_message": "Hello, I'm Riya. I'll now continue this conversation in English from here."
     },
+    "multi_languages": [
+      {
+        "id": 41,
+        "language_id": 2,
+        "sort_order": 1,
+        "agent_name": "Priya",
+        "transcriber_provider": 3,
+        "transcriber_model": 12,
+        "voice_provider": 4,
+        "voice_tts_model": "bulbul:v3",
+        "voice_id": "YOUR_VOICE_ID",
+        "voice_settings": null,
+        "handin_message": "Hello, I'm Priya. I'll now continue this conversation in Hindi from here.",
+        "hangup_message": null,
+        "welcome_message": null,
+        "prompt_override": null
+      }
+    ],
     "knowledge_base": {
       "agent_id": 1919,
       "files": [],
@@ -151,7 +173,8 @@ The response mirrors what the agent builder UI uses to render an agent — it is
 | Field | Description |
 |-------|-------------|
 | `basic_details` | Core agent record — name, prompt, voice/transcriber providers, status, agent_token, timestamps |
-| `configuration` | Call/behavior configuration — temperature, TTS/STT models, voicemail/inactivity handling, voice_config, skills, nudges |
+| `configuration` | Call/behavior configuration — temperature, TTS/STT models, voicemail/inactivity handling, voice_config, skills, nudges, language switching settings. For chatbots it also holds `handoff_enabled`, `handoff_config`, `prechat_enabled`, `prechat_variables`, `prechat_form_id` and the domain/IP allowlist — see [Create or Update Chatbot](/api-reference/chatbots/create-chatbot) |
+| `multi_languages` | Extra languages of a multilingual agent, as ids. Empty `[]` for a single-language agent. The same shape you send in [Create Voice Agent](/api-reference/voice-ai/create-voice-agent#multiple-languages) |
 | `knowledge_base` | Attached knowledgebase files, links, pages, tools, and sub-agents |
 | `tools` | Connected integrations/tools, sub-agents, HTTP custom events, and denials (duplicated under `denials` too) |
 | `phone_numbers` | Calling numbers currently attached to the agent |

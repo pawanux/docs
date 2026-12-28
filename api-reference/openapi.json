@@ -332,7 +332,75 @@
                     }
                   },
                   "configurations": {
-                    "type": "object"
+                    "type": "object",
+                    "description": "Call handling settings.",
+                    "properties": {
+                      "confidence_threshold": {
+                        "type": "number",
+                        "description": "Minimum speech recognition confidence, 0.0 to 1.0",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "do_not_call_detection": {
+                        "type": "boolean",
+                        "description": "Detect and respect do-not-call requests"
+                      },
+                      "agent_terminate_call": {
+                        "type": "object",
+                        "properties": {
+                          "enabled": {
+                            "type": "boolean"
+                          },
+                          "instruction": {
+                            "type": "string"
+                          },
+                          "message": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "inactivity_handling": {
+                        "type": "object",
+                        "properties": {
+                          "enabled": {
+                            "type": "boolean"
+                          },
+                          "idle_time": {
+                            "type": "number",
+                            "description": "Seconds of silence before prompting, 5 to 120"
+                          },
+                          "message": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "interruption": {
+                        "type": "object",
+                        "properties": {
+                          "enabled": {
+                            "type": "boolean"
+                          },
+                          "value": {
+                            "type": "integer",
+                            "description": "Sensitivity 1 to 5",
+                            "minimum": 1,
+                            "maximum": 5
+                          }
+                        }
+                      },
+                      "voicemail": {
+                        "type": "object",
+                        "description": "Voicemail and IVR detection",
+                        "properties": {
+                          "enabled": {
+                            "type": "boolean"
+                          },
+                          "message": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
                   },
                   "status": {
                     "type": "integer",
@@ -342,6 +410,302 @@
                       3
                     ],
                     "description": "1 = Active/Published, 2 = Deleted, 3 = Draft/Unpublished. New agents default to 3 (Draft) when omitted. Publishing (1) a voice agent (AGENT_TYPE 3) requires at least one active, workspace-owned phone number already attached."
+                  },
+                  "language_switch_mode": {
+                    "type": "integer",
+                    "description": "Multilingual agents: when the agent may switch language. 1 = caller asks, 2 = auto-detected, 3 = both (default)",
+                    "enum": [
+                      1,
+                      2,
+                      3
+                    ]
+                  },
+                  "allow_language_switch_back": {
+                    "type": "boolean",
+                    "description": "Multilingual agents: allow switching back to a language used earlier in the call"
+                  },
+                  "default_language_agent_name": {
+                    "type": "string",
+                    "description": "Multilingual agents: agent name used when switching back to the default language"
+                  },
+                  "default_language_handin_message": {
+                    "type": "string",
+                    "description": "Multilingual agents: hand-in message for the default language"
+                  },
+                  "multi_languages": {
+                    "type": "array",
+                    "description": "Full list of extra languages for a multilingual agent. Languages left out are removed; [] makes the agent single-language; omit the field to leave languages unchanged. Names are resolved for you; numeric ids are also accepted.",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "language"
+                      ],
+                      "properties": {
+                        "language": {
+                          "type": "string",
+                          "description": "Language name, e.g. hindi, marathi, tamil. Same values as speech_to_text.language. Use language_id instead to pass an id."
+                        },
+                        "language_id": {
+                          "type": "integer",
+                          "description": "Language id. Alternative to language"
+                        },
+                        "agent_name": {
+                          "type": "string",
+                          "description": "Name the agent uses in this language"
+                        },
+                        "transcriber_provider": {
+                          "type": "string",
+                          "description": "Speech-to-text provider, e.g. deepgram, sarvam, gladia, elevenLabs, cartesia, soniox, azure"
+                        },
+                        "transcriber_model": {
+                          "type": "string",
+                          "description": "Speech-to-text model of that provider, e.g. nova-3, saaras:v3"
+                        },
+                        "voice_provider": {
+                          "type": "string",
+                          "description": "Voice provider, e.g. elevenlabs, sarvam, cartesia, openai, polly, smallest, soniox, azure"
+                        },
+                        "voice_tts_model": {
+                          "type": "string",
+                          "description": "Voice model of that provider, e.g. eleven_turbo_v2_5, bulbul:v3"
+                        },
+                        "voice_id": {
+                          "type": "string",
+                          "description": "Voice id from List Voices"
+                        },
+                        "voice_settings": {
+                          "type": "object"
+                        },
+                        "handin_message": {
+                          "type": "string",
+                          "description": "Said when a call switches into this language. {agent_name} and {language} are filled in"
+                        },
+                        "hangup_message": {
+                          "type": "string",
+                          "description": "Closing message in this language"
+                        },
+                        "welcome_message": {
+                          "type": "string",
+                          "description": "First message when a call starts in this language"
+                        },
+                        "prompt_override": {
+                          "type": "string",
+                          "description": "Replaces the main prompt for this language. Empty = use main prompt"
+                        }
+                      }
+                    }
+                  },
+                  "agent_type": {
+                    "type": "integer",
+                    "description": "3 = voice agent (default), 2 = chatbot",
+                    "enum": [
+                      2,
+                      3
+                    ]
+                  },
+                  "call_recording": {
+                    "type": "boolean",
+                    "description": "Record calls"
+                  },
+                  "recording_disclosure_enabled": {
+                    "type": "boolean",
+                    "description": "Play a recording disclosure at the start of the call"
+                  },
+                  "recording_disclosure_text": {
+                    "type": "string",
+                    "description": "Custom disclosure text, up to 120 characters"
+                  },
+                  "max_call_duration": {
+                    "type": "number",
+                    "description": "Longest call allowed, in minutes (default 15)"
+                  },
+                  "call_transfer": {
+                    "type": "boolean",
+                    "description": "Allow the agent to transfer the call"
+                  },
+                  "call_transfer_number": {
+                    "type": "string",
+                    "description": "Number to transfer to"
+                  },
+                  "call_transfer_message": {
+                    "type": "string",
+                    "description": "What the agent says before transferring"
+                  },
+                  "transfer_webhook": {
+                    "type": "string",
+                    "description": "Webhook called on transfer. Empty value resets it"
+                  },
+                  "chatbot_name": {
+                    "type": "string",
+                    "description": "Chatbots: name shown to customers"
+                  },
+                  "suggested_questions": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Chatbots: quick questions shown to the customer"
+                  },
+                  "enable_csat": {
+                    "type": "integer",
+                    "description": "Chatbots: 1 asks the customer to rate the chat",
+                    "enum": [
+                      0,
+                      1
+                    ]
+                  },
+                  "prechat_enabled": {
+                    "type": "integer",
+                    "description": "Chatbots: 1 collects details before the chat starts (mobile_no is always collected)",
+                    "enum": [
+                      0,
+                      1
+                    ]
+                  },
+                  "prechat_variables": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Chatbots: input variable keys to ask for, at most 10"
+                  },
+                  "prechat_form_id": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "Chatbots: pre-chat form id in your workspace. null removes it"
+                  },
+                  "handoff_enabled": {
+                    "type": "integer",
+                    "description": "Chatbots: 1 turns human handoff on",
+                    "enum": [
+                      0,
+                      1
+                    ]
+                  },
+                  "handoff_config": {
+                    "type": "object",
+                    "description": "Chatbots: human handoff settings. Replaces the whole configuration; omitted fields use defaults.",
+                    "properties": {
+                      "triggers": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "customer_asks",
+                            "ai_cant_answer",
+                            "customer_frustrated"
+                          ]
+                        }
+                      },
+                      "custom_intents": {
+                        "type": "array",
+                        "maxItems": 3,
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "text": {
+                              "type": "string",
+                              "description": "50 to 100 characters"
+                            },
+                            "enabled": {
+                              "type": "boolean"
+                            }
+                          }
+                        }
+                      },
+                      "holding_message": {
+                        "type": "string",
+                        "description": "Sent right after escalation. Required while handoff is on"
+                      },
+                      "update_message": {
+                        "type": "object",
+                        "description": "Sent at 2 minutes",
+                        "properties": {
+                          "mode": {
+                            "type": "string",
+                            "enum": [
+                              "fixed",
+                              "ai"
+                            ]
+                          },
+                          "text": {
+                            "type": "string"
+                          },
+                          "instruction": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "contact_back_message": {
+                        "type": "object",
+                        "description": "Sent at 5 minutes",
+                        "properties": {
+                          "mode": {
+                            "type": "string",
+                            "enum": [
+                              "fixed",
+                              "ai"
+                            ]
+                          },
+                          "text": {
+                            "type": "string"
+                          },
+                          "instruction": {
+                            "type": "string"
+                          },
+                          "offer_help": {
+                            "type": "boolean"
+                          }
+                        }
+                      },
+                      "quick_replies_enabled": {
+                        "type": "boolean"
+                      },
+                      "quick_replies": {
+                        "type": "array",
+                        "maxItems": 10,
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "suggest_reply_enabled": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "domain_allowlist_enabled": {
+                    "type": "integer",
+                    "description": "1 allows only the listed domains",
+                    "enum": [
+                      0,
+                      1
+                    ]
+                  },
+                  "domain_allowlist": {
+                    "type": "array",
+                    "maxItems": 50,
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Domains such as acme.com or *.acme.com"
+                  },
+                  "ip_allowlist_enabled": {
+                    "type": "integer",
+                    "description": "1 allows only the listed IP addresses",
+                    "enum": [
+                      0,
+                      1
+                    ]
+                  },
+                  "ip_allowlist": {
+                    "type": "array",
+                    "maxItems": 50,
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "IP addresses or CIDR ranges"
                   }
                 }
               }
@@ -1043,36 +1407,868 @@
         }
       }
     },
-    "/phone-number/import": {
+    "/list-account-phone-numbers": {
       "post": {
-        "summary": "Import phone numbers",
+        "summary": "List phone numbers of a provider account",
+        "description": "Lists the numbers in your own telephony provider account so you can choose which to import. Nothing is saved.",
         "tags": [
           "Phone Numbers"
+        ],
+        "security": [],
+        "parameters": [
+          {
+            "name": "token",
+            "in": "header",
+            "required": true,
+            "description": "API token for authentication",
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "numbers": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
+                "oneOf": [
+                  {
+                    "title": "Twilio",
+                    "type": "object",
+                    "required": [
+                      "provider",
+                      "creds"
+                    ],
+                    "properties": {
+                      "provider": {
+                        "type": "string",
+                        "enum": [
+                          "twilio"
+                        ],
+                        "description": "Telephony provider"
+                      },
+                      "creds": {
+                        "type": "object",
+                        "description": "Credentials of your provider account",
+                        "required": [
+                          "accountSid",
+                          "authToken"
+                        ],
+                        "properties": {
+                          "accountSid": {
+                            "type": "string",
+                            "description": "Account SID (Account SID in the dashboard)",
+                            "example": "ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+                          },
+                          "authToken": {
+                            "type": "string",
+                            "description": "Auth Token"
+                          }
+                        },
+                        "example": {
+                          "accountSid": "ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                          "authToken": "<authToken>"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "title": "Plivo",
+                    "type": "object",
+                    "required": [
+                      "provider",
+                      "creds"
+                    ],
+                    "properties": {
+                      "provider": {
+                        "type": "string",
+                        "enum": [
+                          "plivo"
+                        ],
+                        "description": "Telephony provider"
+                      },
+                      "creds": {
+                        "type": "object",
+                        "description": "Credentials of your provider account",
+                        "required": [
+                          "authId",
+                          "authToken"
+                        ],
+                        "properties": {
+                          "authId": {
+                            "type": "string",
+                            "description": "Auth ID"
+                          },
+                          "authToken": {
+                            "type": "string",
+                            "description": "Auth Token"
+                          }
+                        },
+                        "example": {
+                          "authId": "<authId>",
+                          "authToken": "<authToken>"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "title": "Vobiz",
+                    "type": "object",
+                    "required": [
+                      "provider",
+                      "creds"
+                    ],
+                    "properties": {
+                      "provider": {
+                        "type": "string",
+                        "enum": [
+                          "vobiz"
+                        ],
+                        "description": "Telephony provider"
+                      },
+                      "creds": {
+                        "type": "object",
+                        "description": "Credentials of your provider account",
+                        "required": [
+                          "authId",
+                          "authToken"
+                        ],
+                        "properties": {
+                          "authId": {
+                            "type": "string",
+                            "description": "Shown as API Key in the dashboard"
+                          },
+                          "authToken": {
+                            "type": "string",
+                            "description": "Shown as API Secret in the dashboard"
+                          }
+                        },
+                        "example": {
+                          "authId": "<authId>",
+                          "authToken": "<authToken>"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "title": "Vonage",
+                    "type": "object",
+                    "required": [
+                      "provider",
+                      "creds"
+                    ],
+                    "properties": {
+                      "provider": {
+                        "type": "string",
+                        "enum": [
+                          "vonage"
+                        ],
+                        "description": "Telephony provider"
+                      },
+                      "creds": {
+                        "type": "object",
+                        "description": "Credentials of your provider account",
+                        "required": [
+                          "apiKey",
+                          "apiSecret",
+                          "applicationId",
+                          "privateKey"
+                        ],
+                        "properties": {
+                          "apiKey": {
+                            "type": "string",
+                            "description": "API Key"
+                          },
+                          "apiSecret": {
+                            "type": "string",
+                            "description": "API Secret"
+                          },
+                          "applicationId": {
+                            "type": "string",
+                            "description": "Application ID",
+                            "example": "aaaaaaaa-bbbb-cccc-dddd-0123456789ab"
+                          },
+                          "privateKey": {
+                            "type": "string",
+                            "description": "Text of the application private key file (.key, .pem or .txt, up to 16 KB)"
+                          }
+                        },
+                        "example": {
+                          "apiKey": "<apiKey>",
+                          "apiSecret": "<apiSecret>",
+                          "applicationId": "aaaaaaaa-bbbb-cccc-dddd-0123456789ab",
+                          "privateKey": "<privateKey>"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "title": "Telnyx",
+                    "type": "object",
+                    "required": [
+                      "provider",
+                      "creds",
+                      "region"
+                    ],
+                    "properties": {
+                      "provider": {
+                        "type": "string",
+                        "enum": [
+                          "telnyx"
+                        ],
+                        "description": "Telephony provider"
+                      },
+                      "creds": {
+                        "type": "object",
+                        "description": "Credentials of your provider account",
+                        "required": [
+                          "apiKey",
+                          "accountSid"
+                        ],
+                        "properties": {
+                          "apiKey": {
+                            "type": "string",
+                            "description": "API Key"
+                          },
+                          "accountSid": {
+                            "type": "string",
+                            "description": "Account SID",
+                            "example": "aaaaaaaa-bbbb-cccc-dddd-0123456789ab"
+                          }
+                        },
+                        "example": {
+                          "apiKey": "<apiKey>",
+                          "accountSid": "aaaaaaaa-bbbb-cccc-dddd-0123456789ab"
+                        }
+                      },
+                      "region": {
+                        "type": "string",
+                        "enum": [
+                          "usWest",
+                          "euWest"
+                        ],
+                        "description": "usWest = api.telnyx.com, euWest = api.telnyx.eu"
+                      }
+                    }
+                  },
+                  {
+                    "title": "Smartflo (Tata Tele)",
+                    "type": "object",
+                    "required": [
+                      "provider",
+                      "creds"
+                    ],
+                    "properties": {
+                      "provider": {
+                        "type": "string",
+                        "enum": [
+                          "smartflo"
+                        ],
+                        "description": "Telephony provider"
+                      },
+                      "creds": {
+                        "type": "object",
+                        "description": "Credentials of your provider account",
+                        "required": [
+                          "email",
+                          "password"
+                        ],
+                        "properties": {
+                          "email": {
+                            "type": "string",
+                            "description": "Email of your Tata Smartflo account",
+                            "example": "you@company.com"
+                          },
+                          "password": {
+                            "type": "string",
+                            "description": "Password of your Tata Smartflo account"
+                          }
+                        },
+                        "example": {
+                          "email": "you@company.com",
+                          "password": "<password>"
+                        }
+                      }
                     }
                   }
-                },
-                "required": [
-                  "numbers"
                 ]
               }
             }
           }
         },
         "responses": {
-          "201": {
-            "description": "Imported"
+          "200": {
+            "description": "Numbers fetched",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "provider": {
+                          "type": "string"
+                        },
+                        "total": {
+                          "type": "integer"
+                        },
+                        "phoneNumbers": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "phone_number": {
+                                "type": "string",
+                                "example": "+919876543210"
+                              },
+                              "label_name": {
+                                "type": "string"
+                              },
+                              "sid": {
+                                "type": "string"
+                              },
+                              "capabilities": {
+                                "type": "object"
+                              },
+                              "provider_data": {
+                                "type": "object"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error or provider rejected the credentials"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/import-phone-number": {
+      "post": {
+        "summary": "Import phone numbers from a provider account",
+        "description": "Imports the chosen numbers from your telephony provider account into the workspace of the API token. Each number is verified with the provider first; failures are returned in data.errors.",
+        "tags": [
+          "Phone Numbers"
+        ],
+        "security": [],
+        "parameters": [
+          {
+            "name": "token",
+            "in": "header",
+            "required": true,
+            "description": "API token for authentication",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "title": "Twilio",
+                    "type": "object",
+                    "required": [
+                      "provider",
+                      "creds",
+                      "phoneNumbers"
+                    ],
+                    "properties": {
+                      "provider": {
+                        "type": "string",
+                        "enum": [
+                          "twilio"
+                        ],
+                        "description": "Telephony provider"
+                      },
+                      "creds": {
+                        "type": "object",
+                        "description": "Credentials of your provider account",
+                        "required": [
+                          "accountSid",
+                          "authToken"
+                        ],
+                        "properties": {
+                          "accountSid": {
+                            "type": "string",
+                            "description": "Account SID (Account SID in the dashboard)",
+                            "example": "ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+                          },
+                          "authToken": {
+                            "type": "string",
+                            "description": "Auth Token"
+                          }
+                        },
+                        "example": {
+                          "accountSid": "ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                          "authToken": "<authToken>"
+                        }
+                      },
+                      "phoneNumbers": {
+                        "type": "array",
+                        "minItems": 1,
+                        "description": "Numbers to import",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "phoneNumber",
+                            "labelName"
+                          ],
+                          "properties": {
+                            "phoneNumber": {
+                              "type": "string",
+                              "example": "+919876543210"
+                            },
+                            "labelName": {
+                              "type": "string",
+                              "maxLength": 50,
+                              "example": "Support Line"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "title": "Plivo",
+                    "type": "object",
+                    "required": [
+                      "provider",
+                      "creds",
+                      "phoneNumbers"
+                    ],
+                    "properties": {
+                      "provider": {
+                        "type": "string",
+                        "enum": [
+                          "plivo"
+                        ],
+                        "description": "Telephony provider"
+                      },
+                      "creds": {
+                        "type": "object",
+                        "description": "Credentials of your provider account",
+                        "required": [
+                          "authId",
+                          "authToken"
+                        ],
+                        "properties": {
+                          "authId": {
+                            "type": "string",
+                            "description": "Auth ID"
+                          },
+                          "authToken": {
+                            "type": "string",
+                            "description": "Auth Token"
+                          }
+                        },
+                        "example": {
+                          "authId": "<authId>",
+                          "authToken": "<authToken>"
+                        }
+                      },
+                      "phoneNumbers": {
+                        "type": "array",
+                        "minItems": 1,
+                        "description": "Numbers to import",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "phoneNumber",
+                            "labelName"
+                          ],
+                          "properties": {
+                            "phoneNumber": {
+                              "type": "string",
+                              "example": "+919876543210"
+                            },
+                            "labelName": {
+                              "type": "string",
+                              "maxLength": 50,
+                              "example": "Support Line"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "title": "Vobiz",
+                    "type": "object",
+                    "required": [
+                      "provider",
+                      "creds",
+                      "phoneNumbers"
+                    ],
+                    "properties": {
+                      "provider": {
+                        "type": "string",
+                        "enum": [
+                          "vobiz"
+                        ],
+                        "description": "Telephony provider"
+                      },
+                      "creds": {
+                        "type": "object",
+                        "description": "Credentials of your provider account",
+                        "required": [
+                          "authId",
+                          "authToken"
+                        ],
+                        "properties": {
+                          "authId": {
+                            "type": "string",
+                            "description": "Shown as API Key in the dashboard"
+                          },
+                          "authToken": {
+                            "type": "string",
+                            "description": "Shown as API Secret in the dashboard"
+                          }
+                        },
+                        "example": {
+                          "authId": "<authId>",
+                          "authToken": "<authToken>"
+                        }
+                      },
+                      "phoneNumbers": {
+                        "type": "array",
+                        "minItems": 1,
+                        "description": "Numbers to import",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "phoneNumber",
+                            "labelName"
+                          ],
+                          "properties": {
+                            "phoneNumber": {
+                              "type": "string",
+                              "example": "+919876543210"
+                            },
+                            "labelName": {
+                              "type": "string",
+                              "maxLength": 50,
+                              "example": "Support Line"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "title": "Vonage",
+                    "type": "object",
+                    "required": [
+                      "provider",
+                      "creds",
+                      "phoneNumbers"
+                    ],
+                    "properties": {
+                      "provider": {
+                        "type": "string",
+                        "enum": [
+                          "vonage"
+                        ],
+                        "description": "Telephony provider"
+                      },
+                      "creds": {
+                        "type": "object",
+                        "description": "Credentials of your provider account",
+                        "required": [
+                          "apiKey",
+                          "apiSecret",
+                          "applicationId",
+                          "privateKey"
+                        ],
+                        "properties": {
+                          "apiKey": {
+                            "type": "string",
+                            "description": "API Key"
+                          },
+                          "apiSecret": {
+                            "type": "string",
+                            "description": "API Secret"
+                          },
+                          "applicationId": {
+                            "type": "string",
+                            "description": "Application ID",
+                            "example": "aaaaaaaa-bbbb-cccc-dddd-0123456789ab"
+                          },
+                          "privateKey": {
+                            "type": "string",
+                            "description": "Text of the application private key file (.key, .pem or .txt, up to 16 KB)"
+                          }
+                        },
+                        "example": {
+                          "apiKey": "<apiKey>",
+                          "apiSecret": "<apiSecret>",
+                          "applicationId": "aaaaaaaa-bbbb-cccc-dddd-0123456789ab",
+                          "privateKey": "<privateKey>"
+                        }
+                      },
+                      "phoneNumbers": {
+                        "type": "array",
+                        "minItems": 1,
+                        "description": "Numbers to import",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "phoneNumber",
+                            "labelName"
+                          ],
+                          "properties": {
+                            "phoneNumber": {
+                              "type": "string",
+                              "example": "+919876543210"
+                            },
+                            "labelName": {
+                              "type": "string",
+                              "maxLength": 50,
+                              "example": "Support Line"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "title": "Telnyx",
+                    "type": "object",
+                    "required": [
+                      "provider",
+                      "creds",
+                      "region",
+                      "phoneNumbers"
+                    ],
+                    "properties": {
+                      "provider": {
+                        "type": "string",
+                        "enum": [
+                          "telnyx"
+                        ],
+                        "description": "Telephony provider"
+                      },
+                      "creds": {
+                        "type": "object",
+                        "description": "Credentials of your provider account",
+                        "required": [
+                          "apiKey",
+                          "accountSid"
+                        ],
+                        "properties": {
+                          "apiKey": {
+                            "type": "string",
+                            "description": "API Key"
+                          },
+                          "accountSid": {
+                            "type": "string",
+                            "description": "Account SID",
+                            "example": "aaaaaaaa-bbbb-cccc-dddd-0123456789ab"
+                          }
+                        },
+                        "example": {
+                          "apiKey": "<apiKey>",
+                          "accountSid": "aaaaaaaa-bbbb-cccc-dddd-0123456789ab"
+                        }
+                      },
+                      "region": {
+                        "type": "string",
+                        "enum": [
+                          "usWest",
+                          "euWest"
+                        ],
+                        "description": "usWest = api.telnyx.com, euWest = api.telnyx.eu"
+                      },
+                      "phoneNumbers": {
+                        "type": "array",
+                        "minItems": 1,
+                        "description": "Numbers to import",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "phoneNumber",
+                            "labelName"
+                          ],
+                          "properties": {
+                            "phoneNumber": {
+                              "type": "string",
+                              "example": "+919876543210"
+                            },
+                            "labelName": {
+                              "type": "string",
+                              "maxLength": 50,
+                              "example": "Support Line"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "title": "Smartflo (Tata Tele)",
+                    "type": "object",
+                    "required": [
+                      "provider",
+                      "creds",
+                      "phoneNumbers"
+                    ],
+                    "properties": {
+                      "provider": {
+                        "type": "string",
+                        "enum": [
+                          "smartflo"
+                        ],
+                        "description": "Telephony provider"
+                      },
+                      "creds": {
+                        "type": "object",
+                        "description": "Credentials of your provider account",
+                        "required": [
+                          "email",
+                          "password"
+                        ],
+                        "properties": {
+                          "email": {
+                            "type": "string",
+                            "description": "Email of your Tata Smartflo account",
+                            "example": "you@company.com"
+                          },
+                          "password": {
+                            "type": "string",
+                            "description": "Password of your Tata Smartflo account"
+                          }
+                        },
+                        "example": {
+                          "email": "you@company.com",
+                          "password": "<password>"
+                        }
+                      },
+                      "phoneNumbers": {
+                        "type": "array",
+                        "minItems": 1,
+                        "description": "Numbers to import",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "phoneNumber",
+                            "labelName"
+                          ],
+                          "properties": {
+                            "phoneNumber": {
+                              "type": "string",
+                              "example": "+919876543210"
+                            },
+                            "labelName": {
+                              "type": "string",
+                              "maxLength": 50,
+                              "example": "Support Line"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Import finished",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "imported": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "phoneNumber": {
+                                "type": "string"
+                              },
+                              "labelName": {
+                                "type": "string"
+                              },
+                              "provider_id": {
+                                "type": "integer"
+                              },
+                              "verification_data": {
+                                "type": "object"
+                              }
+                            }
+                          }
+                        },
+                        "errors": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "phoneNumber": {
+                                "type": "string"
+                              },
+                              "error": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "summary": {
+                          "type": "object",
+                          "properties": {
+                            "total_requested": {
+                              "type": "integer"
+                            },
+                            "successfully_imported": {
+                              "type": "integer"
+                            },
+                            "failed": {
+                              "type": "integer"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error or provider rejected the credentials"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "422": {
+            "description": "Every number failed to import"
           }
         }
       }

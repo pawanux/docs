@@ -1,0 +1,166 @@
+---
+title: Create or Update Chatbot
+openapi: "api-reference/openapi.json POST /create-agent"
+---
+
+Create a chatbot, or update an existing one, with a single call. A chatbot is an agent with `agent_type: 2`. To update, send the chatbot's `agent_id` along with only the fields you want to change.
+
+## API Endpoint
+
+**POST** `/api/v1/global/create-agent`
+
+**Base URL:** `https://www.tryunleashx.com`
+
+**Content-Type:** `application/json`
+
+**Authentication:** Required (Token header: `token` or `api_access_token`)
+
+## Request Body
+
+```json
+{
+  "agent_type": 2,
+  "agent_name": "Support Bot",
+  "prompt": "You are a friendly support assistant for Acme. Answer only from the knowledge base.",
+  "greeting": "Hi! How can I help you today?",
+  "chatbot_name": "Acme Assistant",
+  "llm": { "llm": "openai", "model": "gpt-4o" },
+  "suggested_questions": ["What are your prices?", "Track my order"],
+  "enable_csat": 1,
+  "prechat_enabled": 1,
+  "prechat_variables": ["name", "email"],
+  "handoff_enabled": 1,
+  "handoff_config": {
+    "triggers": ["customer_asks", "ai_cant_answer", "customer_frustrated"],
+    "holding_message": "I've let our team know. Someone will join shortly.",
+    "quick_replies_enabled": true,
+    "quick_replies": ["Thanks for waiting!", "Let me check that for you."],
+    "suggest_reply_enabled": true
+  },
+  "domain_allowlist_enabled": 1,
+  "domain_allowlist": ["acme.com", "*.acme.com"]
+}
+```
+
+## Fields
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `agent_type` | integer | Yes, on create | `2` for a chatbot |
+| `agent_id` | integer | Yes, on update | The chatbot to update |
+| `agent_name` | string | Yes, on create | Name in your workspace. A number is added if the name is taken |
+| `prompt` | string | Yes, on create | Instructions that define the chatbot |
+| `description` | string | No | What the chatbot is for |
+| `greeting` | string | No | The first message the customer sees |
+| `chatbot_name` | string | No | Name shown to customers in the chat window |
+| `llm` | object | No | `{ "llm": "<provider>", "model": "<model>" }`. Same values as [Create Voice Agent](/api-reference/voice-ai/create-voice-agent#llm-configuration) |
+| `status` | integer | No | `1` publish, `3` draft, `2` delete. New chatbots start as draft |
+| `suggested_questions` | array | No | Quick questions shown to the customer |
+| `enable_csat` | integer | No | `1` asks the customer to rate the chat |
+| `enable_menu_options` | boolean | No | Show menu options in the chat |
+| `style` | object | No | Look of the chat window. `white_label` only takes effect on Growth and Enterprise plans |
+| `nudges_enabled`, `nudges` | integer, array | No | Nudge messages that invite visitors to chat |
+| `session_data_webhook` | string | No | URL that receives the chat data at the end of a session |
+
+### Pre-chat details
+
+Ask customers for details before the chat starts.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `prechat_enabled` | integer | `1` collects details first. `mobile_no` is always collected while this is on |
+| `prechat_variables` | array | Input variable keys to ask for, for example `["name", "email"]`. At most 10 |
+| `prechat_form_id` | integer or null | A pre-chat form in your workspace to show instead. `null` removes it |
+
+### Human handoff
+
+Let the chatbot pass a conversation to your team. Escalated chats appear in **Chatbots › Conversations**. See the [Chatbots guide](/faqs/chatbots) for how your team takes over.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `handoff_enabled` | integer | `1` turns handoff on |
+| `handoff_config` | object | Replaces the whole handoff configuration. Fields you leave out use the defaults |
+
+`handoff_config` fields:
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `triggers` | array | When to escalate: `customer_asks`, `ai_cant_answer`, `customer_frustrated`. At least one is needed while handoff is on |
+| `custom_intents` | array | Your own escalation rules, up to 3. Each is `{ "text": "...", "enabled": true }` with `text` of 50 to 100 characters |
+| `holding_message` | string | Sent straight after escalation. Required, up to 1000 characters |
+| `update_message` | object | Sent at 2 minutes. `{ "mode": "fixed" \| "ai", "text": "...", "instruction": "..." }`. `text` is needed for `fixed`, `instruction` for `ai` |
+| `contact_back_message` | object | Sent at 5 minutes if nobody has joined, same shape as `update_message` plus `offer_help` (boolean). The chat is then marked **Contact back** |
+| `quick_replies_enabled` | boolean | Show quick replies in the inbox |
+| `quick_replies` | array | Up to 10 saved replies. At least one is needed while quick replies are on |
+| `suggest_reply_enabled` | boolean | Let the AI draft a reply for your team to edit |
+
+### Allowed websites and IP addresses
+
+Limit where the chatbot's public link and widget can be used.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `domain_allowlist_enabled` | integer | `1` allows only the listed domains |
+| `domain_allowlist` | array | Domains such as `acme.com`. `*.acme.com` matches subdomains only. Up to 50 |
+| `ip_allowlist_enabled` | integer | `1` allows only the listed IP addresses |
+| `ip_allowlist` | array | IP addresses or CIDR ranges. Up to 50 |
+
+An allowlist can't be turned on while its list is empty.
+
+## Status
+
+New chatbots are created as **drafts**. Publish one with `status`:
+
+```json
+{ "agent_id": 123, "status": 1 }
+```
+
+`status: 2` deletes the chatbot, `status: 3` moves it back to draft.
+
+## Success Response
+
+**Status Code:** `200 OK`
+
+```json
+{
+  "message": "Agent created successfully",
+  "data": {
+    "agent_id": 123,
+    "agent_name": "Support Bot"
+  }
+}
+```
+
+An update returns `"message": "Agent Updated successfully"`.
+
+## Common errors
+
+| Message | Cause |
+|---------|-------|
+| `Agent Name is missing` or `Agent Prompt is missing` | A required field is missing on create |
+| `Human hand-off: select at least one "When to escalate" option` | Handoff is on with no triggers |
+| `Human hand-off: holding message is required` | Handoff is on with an empty holding message |
+| `Human hand-off: a custom intent must be 50 to 100 characters` | A custom intent is too short or too long |
+| `Quick replies: add at least one reply, or turn quick replies off` | Quick replies are on with no replies |
+| `You can collect at most 10 details before the chat starts` | Too many `prechat_variables` |
+| `Pre-chat form not found` | `prechat_form_id` is not a form in your workspace |
+| `Agent not available for the provided AGENT_ID` | `agent_id` doesn't exist |
+
+## cURL Example
+
+```bash
+curl -X POST "https://www.tryunleashx.com/api/v1/global/create-agent" \
+  -H "token: YOUR_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "agent_type": 2,
+    "agent_name": "Support Bot",
+    "prompt": "You are a friendly support assistant for Acme.",
+    "greeting": "Hi! How can I help you today?",
+    "handoff_enabled": 1,
+    "handoff_config": {
+      "triggers": ["customer_asks"],
+      "holding_message": "I have let our team know. Someone will join shortly."
+    }
+  }'
+```
