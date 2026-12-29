@@ -9792,8 +9792,8 @@
     },
     "/scheduled-tasks/cancel": {
       "post": {
-        "summary": "Cancel Scheduled Task",
-        "description": "Cancel a task that is still `SCHEDULED`. Fails if the task has already started.",
+        "summary": "Cancel Scheduled Calls",
+        "description": "Cancel the upcoming (not yet made) scheduled calls of one or more phone numbers. Send `campaign_id` (campaign follow-up calls) or `agent_id` (calls scheduled by the agent through a workflow) with `mobile_no` (max 100 numbers, matched on last 10 digits), or `task_id` for one task. Do not send `campaign_id` and `agent_id` together (filters are ANDed). Calls already being dialled are returned in `skipped`. Only scheduled follow-up calls are cancelled, not campaign contacts that were never called. Errors return HTTP 422.",
         "tags": [
           "Scheduled Tasks"
         ],
@@ -9815,7 +9815,54 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "task_id": {
+                      "type": "string",
+                      "description": "Only when cancelled by `task_id`."
+                    },
+                    "status": {
+                      "type": "string",
+                      "example": "CANCELLED",
+                      "description": "Only when cancelled by `task_id`."
+                    },
+                    "cancelled_count": {
+                      "type": "integer",
+                      "description": "Number mode only."
+                    },
+                    "task_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Number mode only. Cancelled task IDs."
+                    },
+                    "skipped": {
+                      "type": "array",
+                      "description": "Number mode only. Tasks that could not be cancelled.",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "task_id": {
+                            "type": "string"
+                          },
+                          "reason": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "numbers_without_task": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Number mode only. Numbers with no upcoming call."
+                    }
+                  }
                 }
               }
             }
@@ -9827,15 +9874,35 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "task_id"
-                ],
                 "properties": {
                   "task_id": {
                     "type": "string",
-                    "description": "Scheduled task ID"
+                    "description": "Cancel one specific task. `mobile_no` is not needed."
+                  },
+                  "mobile_no": {
+                    "description": "Required with `campaign_id` / `agent_id`. One number, a comma-separated string, or an array. Max 100 numbers. Any format; matched on last 10 digits.",
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    ]
+                  },
+                  "campaign_id": {
+                    "type": "number",
+                    "description": "Scheduled calls of this campaign are cancelled. Use with `mobile_no`."
+                  },
+                  "agent_id": {
+                    "type": "number",
+                    "description": "Scheduled calls of this agent (workflow and campaign) are cancelled. Use with `mobile_no`. Do not send together with `campaign_id`."
                   }
-                }
+                },
+                "description": "Send `task_id`, or `mobile_no` with `campaign_id` / `agent_id`."
               }
             }
           }

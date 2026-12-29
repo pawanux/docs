@@ -1,24 +1,145 @@
 ---
-title: Cancel Scheduled Task
+title: Cancel Scheduled Calls
 openapi: "api-reference/openapi.json POST /scheduled-tasks/cancel"
 ---
 
-Cancel a task that is still `SCHEDULED`. Fails if the task has already started.
+Cancel the upcoming (not yet made) scheduled calls of one or more customer phone numbers, so the agent does not call those numbers later. Two kinds of scheduled calls are covered:
 
-## Endpoint
+1. **Campaign follow-up calls** — send `campaign_id`.
+2. **Calls scheduled by an agent through a workflow** — send `agent_id`.
 
-**POST** `/scheduled-tasks/cancel`
+## API Endpoint
 
-**Authentication:** API token in the `token` header.
+**POST** `/api/v1/global/scheduled-tasks/cancel`
 
-## Body Parameters
+**Content-Type:** `application/json`
+
+**Authentication:** Required. Provide your API key in the `token` header (or `api_access_token`).
+
+## Request Body
+
+Choose one of the three forms:
+
+```json
+{ "campaign_id": 284, "mobile_no": "9876543210" }
+```
+
+```json
+{ "agent_id": 2164, "mobile_no": "9876543210" }
+```
+
+```json
+{ "task_id": "7c1e...-uuid" }
+```
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `task_id` | string | Yes | Scheduled task ID |
+| `campaign_id` | number | Conditional | Scheduled calls of this campaign are cancelled. |
+| `agent_id` | number | Conditional | Scheduled calls of this agent are cancelled (both workflow and campaign calls that belong to the agent). |
+| `mobile_no` | string \| string[] | Yes, with `campaign_id` / `agent_id` | One number, a comma-separated string, or an array. Maximum **100** numbers. |
+| `task_id` | string | Conditional | Cancel one specific task. `mobile_no` is not needed with it. |
 
-## Response
+Accepted `mobile_no` formats:
 
 ```json
-{ "success": true, "task_id": "string", "status": "CANCELLED" }
+"9876543210"
+"9876543210,9123456789"
+["9876543210", "+91 91234 56789"]
 ```
+
+<Warning>
+Do not send `campaign_id` and `agent_id` in the same request. If both are sent, the two filters are combined with AND. Send separate requests instead.
+</Warning>
+
+### Number matching
+
+The number can be in any format (`9876543210`, `+91 98765 43210`, `919876543210`). It is matched on the **last 10 digits**.
+
+## Example Requests
+
+**Campaign calls**
+
+```bash
+curl -X POST "https://www.tryunleashx.com/api/v1/global/scheduled-tasks/cancel" \
+  -H "token: YOUR_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{ "campaign_id": 284, "mobile_no": "9876543210" }'
+```
+
+**Agent / workflow calls**
+
+```bash
+curl -X POST "https://www.tryunleashx.com/api/v1/global/scheduled-tasks/cancel" \
+  -H "token: YOUR_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{ "agent_id": 2164, "mobile_no": "9876543210" }'
+```
+
+**Single task**
+
+```bash
+curl -X POST "https://www.tryunleashx.com/api/v1/global/scheduled-tasks/cancel" \
+  -H "token: YOUR_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{ "task_id": "7c1e...-uuid" }'
+```
+
+**Multiple numbers**
+
+```bash
+curl -X POST "https://www.tryunleashx.com/api/v1/global/scheduled-tasks/cancel" \
+  -H "token: YOUR_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{ "campaign_id": 284, "mobile_no": ["9876543210", "+91 91234 56789", "9000000000"] }'
+```
+
+## Successful Response (200)
+
+### With `campaign_id` / `agent_id`
+
+```json
+{
+  "success": true,
+  "cancelled_count": 2,
+  "task_ids": ["7c1e...-uuid", "9a2b...-uuid"],
+  "skipped": [],
+  "numbers_without_task": ["9000000000"]
+}
+```
+
+| Field | Description |
+|-------|-------------|
+| `cancelled_count` / `task_ids` | How many calls were cancelled, and which ones. |
+| `skipped` | Calls that are being dialled right now and cannot be stopped, e.g. `[{ "task_id": "...", "reason": "TASK_ALREADY_STARTED" }]`. The remaining calls are still cancelled. |
+| `numbers_without_task` | Numbers with no upcoming call (a typo, or the call already happened / was cancelled). This is **not** an error. |
+
+If no call is found for a number, `cancelled_count` is `0` and the request still succeeds.
+
+### With `task_id`
+
+```json
+{ "success": true, "task_id": "7c1e...-uuid", "status": "CANCELLED" }
+```
+
+## Errors
+
+Errors return HTTP `422` with the reason in `message`.
+
+| Message | Cause |
+|---------|-------|
+| `mobile_no is required` | `mobile_no` is missing or empty. |
+| `task_id, or campaign_id / agent_id with mobile_no, is required` | Neither `task_id` nor `campaign_id` / `agent_id` was sent. |
+| `mobile_no can have at most 100 numbers` | More than 100 numbers in one request. |
+| `Scheduled task not found` | `task_id` is wrong or belongs to another company. |
+| `TASK_ALREADY_STARTED` | `task_id` request only: the task has already started, finished or been cancelled. |
+
+## What Happens After Cancelling
+
+- **Campaign call:** the contact goes back to the campaign queue (the follow-up for this call is removed) and the agent will not call them later for that follow-up.
+- **Workflow call:** the workflow continues without this follow-up (the next nodes run, or the workflow completes).
+
+## Limits and Notes
+
+- Only **scheduled follow-up** calls are cancelled, that is, calls scheduled for later after an earlier call. Campaign contacts who have not been called even once are **not** cancelled by this API.
+- Only calls of the token's own company and workspace are cancelled.
+- A call that is already being dialled cannot be stopped (`skipped` / `TASK_ALREADY_STARTED`).
